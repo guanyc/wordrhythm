@@ -28,32 +28,27 @@ The App uses **Google Firebase** to improve stability and the reading experience
 * **Usage Analytics (Firebase Analytics):** anonymous information about screens visited and features used, such as feature events, reading-plan activity and search terms (truncated).
 * **Crash Reports (Firebase Crashlytics):** anonymous crash reports, including stack traces and basic device information such as manufacturer, model, Android version and app version.
 
-Where Google's consent platform determines that consent is required (for example in the EEA, the United Kingdom and Switzerland), the initial state of both switches follows the choice you make in the advertising consent form rather than defaulting to on. Turning a switch off stops the corresponding collection.
+Both switches are on when you first open the App, and turning either one off stops the corresponding collection immediately. The App shows no advertising, so there is no advertising consent form to answer.
 
 ### d) Advertising
-The App shows **Google AdMob** banner ads to support free distribution. Before ads are requested, the App asks for consent where required through Google's **User Messaging Platform**, and a “Privacy Options” entry in Settings lets you revisit that choice.
-
-AdMob may process information such as:
-
-* Advertising ID (GAID)
-* Approximate (coarse) location derived from network information
-* Device information such as model, operating system, language and screen size
-* IP address
-* App interactions with ads
-
-Ads may be personalized or non-personalized depending on your consent choices. For more information, see [Google's Privacy Policy](https://policies.google.com/privacy).
+The App contains **no advertising**. It does not include an advertising SDK, does not request or read your advertising ID (the `AD_ID` permission is not declared), and does not display banners, interstitials or rewarded ads.
 
 ### e) Text-to-Speech
 Text-to-speech uses the Android system TTS engine and the Arabic voice available on your device. The App does not record your voice and does not send Scripture text to a server of its own.
 
-### f) In-App Purchases
-The App does not sell anything, does not process payments and does not store payment information.
+### f) Optional Support Purchase
+The App is free and complete without paying. Settings offers an **optional one-time purchase** to support development, handled entirely by **Google Play Billing**.
+
+* Google is the merchant of record: it processes the payment and holds the payment method. The App never sees, receives or stores card numbers, billing addresses or any other payment details.
+* The App receives only the purchase result, the product identifier and a purchase token, and it keeps a local “supporter” flag so the support row can thank you. That flag does not unlock any feature.
+* The purchase is non-consumable and one-time. Refunds are handled by Google Play under its refund policy.
+* Nothing about your reading activity is attached to the purchase.
 
 ## 2. How We Use Information
 
 Local reading data is used only to provide the reading experience: remembering where you were, showing your notes and marks, and building statistics.
 
-Analytics and crash data are used to understand usage trends and fix stability problems, and you can switch them off. Advertising data is used by Google to select and measure ads under the consent choice you made.
+Analytics and crash data are used to understand usage trends and fix stability problems, and you can switch them off. The optional support purchase is used only to record that you chose to support the App.
 
 ## 3. Data Sharing
 
@@ -61,16 +56,15 @@ We do not sell, rent, or trade your personal information.
 
 Information may be processed by third-party service providers:
 
-* **Google AdMob:** advertising and consent handling.
 * **Google Firebase:** analytics and crash reporting, while those switches are on.
-* **Google Play:** app distribution, in-app review and Android backup infrastructure.
+* **Google Play:** app distribution, in-app review, optional support purchases (Google Play Billing) and Android backup infrastructure.
 
 Each of these services operates under its own privacy policy.
 
 ## 4. Your Choices & Controls
 
 * **Analytics and crash reports:** switch either one off in *Settings → Other Settings*.
-* **Advertising privacy:** use the “Privacy Options” entry in Settings, or reset / limit ad personalization in your device's Google settings.
+* **Purchases:** the support purchase is optional and one-time; refunds and payment questions are handled by Google Play.
 * **Backups:** export and restore only happen when you start them; the file is written where you choose.
 * **Local data:** uninstalling the App removes its locally stored data. Android backup copies, if any, are managed through your Google account.
 * **Language:** the interface can be switched between Arabic and English; this only changes display language. Tags keep English keys underneath so a backup restored after a language change still matches.

@@ -1535,6 +1535,8 @@ const arabicQuick: StoreListing = {
             "Manual backup and restore to a file you choose through the system picker",
             "Text-to-speech uses the Android system engine and the Arabic voice on your device",
             "Analytics and crash reports are on by default and can be switched off in Settings → Other Settings",
+            "No advertising: no ad SDK and no advertising ID",
+            "Optional one-time support purchase through Google Play — it unlocks nothing and never sees your payment details",
           ],
         },
       ],

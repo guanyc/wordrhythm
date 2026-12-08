@@ -246,11 +246,11 @@ export const privacyPolicies: PrivacyPolicy[] = [
   },
   {
     // Written before the first upload, because Play Console asks for the URL
-    // first. Measured against the build: banner ads only (the native unit is
-    // configured but shrunk out of the release APK), analytics and crash
+    // first. Measured against the build: no advertising at all (AdMob, the UMP
+    // consent form and the AD_ID permission were removed), analytics and crash
     // reporting are ON by default with separate Settings switches, backup is a
-    // JSON file the user exports through the system picker, and there is no
-    // billing code at all.
+    // JSON file the user exports through the system picker, and the only
+    // purchase is an optional one-time support product handled by Play Billing.
     //
     // The slug is "arabic" because the app's SettingsFragment opens
     // /privacy/arabic; the version entry and the project page reuse it.
