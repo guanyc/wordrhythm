@@ -1531,12 +1531,31 @@ const arabicQuick: StoreListing = {
       blocks: [
         {
           list: [
-            "All reading data is stored locally on your device; there is no in-app cloud backup or sync",
+            "Bookmarks, notes and reading progress are kept on your device, with no in-app cloud backup or sync; usage telemetry is separate",
             "Manual backup and restore to a file you choose through the system picker",
             "Text-to-speech uses the Android system engine and the Arabic voice on your device",
-            "Analytics and crash reports are on by default and can be switched off in Settings → Other Settings",
-            "No advertising: no ad SDK and no advertising ID",
-            "Optional one-time support purchase through Google Play — it unlocks nothing and never sees your payment details",
+            "Analytics and crash reports are on by default, not opt-in, and can be switched off independently in Settings → Other Settings",
+            "Analytics sends screen and feature interactions, truncated search terms and opened book, chapter and verse references; Firebase may also process IP-derived approximate location and automatic purchase events",
+            "Crashlytics sends diagnostics; Firebase services use installation or instance identifiers, so telemetry is not completely anonymous and purchase events may be associated with other activity",
+            "Turning off collection does not delete data already sent or guarantee that every SDK transmission stops immediately",
+            "No advertising: no ad SDK or advertising ID, and advertising-related consent remains denied",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Optional development support",
+      blocks: [
+        {
+          list: [
+            "Free and complete without paying — no subscription, app account, credit balance or paid features",
+            "Two consumable one-time support choices through Google Play; after processing, you can support again with the same choice or alternate between them",
+            "The app shows the current local-currency unit price returned by Google Play; its checkout shows the amount to pay, and the app does not estimate the total actually charged",
+            "One product per checkout, with multiple units of that same product where Google Play offers them on its payment screen — no mixed cart or in-app quantity selector",
+            "Google Play handles the payment-card details; the app receives purchase information, including the product, token and quantity reported by Play",
+            "Pending raw purchase tokens stay in local storage excluded from backup; after the whole order is consumed, the token is removed and a local hash, product identifier and quantity prevent duplicate processing",
+            "There is no developer-run purchase backend or promise to restore consumed support history after clearing data, reinstalling or changing devices; Google Play's purchase history is separate",
+            "Support goes toward development and maintenance, not charitable or tax-exempt donations; thank-you text is transaction feedback, not a digital item or paid benefit",
           ],
         },
       ],

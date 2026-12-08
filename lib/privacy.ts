@@ -246,11 +246,12 @@ export const privacyPolicies: PrivacyPolicy[] = [
   },
   {
     // Written before the first upload, because Play Console asks for the URL
-    // first. Measured against the build: no advertising at all (AdMob, the UMP
-    // consent form and the AD_ID permission were removed), analytics and crash
-    // reporting are ON by default with separate Settings switches, backup is a
-    // JSON file the user exports through the system picker, and the only
-    // purchase is an optional one-time support product handled by Play Billing.
+    // first. No advertising at all (AdMob, the UMP consent form and the AD_ID
+    // permission were removed); analytics and crash reporting are ON by default
+    // with separate Settings switches. Backup is a user-exported JSON file.
+    // The support contract uses Play Billing 8.3.0: donation_1 and donation_5
+    // are repeatable consumable one-time purchases, with no paid benefits.
+    // Pure-support policy eligibility still needs confirmation before release.
     //
     // The slug is "arabic" because the app's SettingsFragment opens
     // /privacy/arabic; the version entry and the project page reuse it.
