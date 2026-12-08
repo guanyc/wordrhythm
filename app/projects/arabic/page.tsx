@@ -128,8 +128,7 @@ export default function ArabicQuickPage() {
       <div className="mt-14">
         <h2 className="text-2xl font-semibold tracking-tight">Screenshots</h2>
         <p className="mt-2 text-sm text-muted">
-          Captured with the network disabled, so no advertising appears in the
-          interface.
+          Real screens, taken on a phone — no mockups.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {shots.map((shot) => (
