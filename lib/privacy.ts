@@ -245,6 +245,27 @@ export const privacyPolicies: PrivacyPolicy[] = [
     projectUrl: "/projects/sv1917-quick",
   },
   {
+    // Written before the first upload, because Play Console asks for the URL
+    // first. Measured against the build: banner ads only (the native unit is
+    // configured but shrunk out of the release APK), analytics and crash
+    // reporting are ON by default with separate Settings switches, backup is a
+    // JSON file the user exports through the system picker, and there is no
+    // billing code at all.
+    //
+    // The slug is "arabic" because the app's SettingsFragment opens
+    // /privacy/arabic; the version entry and the project page reuse it.
+    slug: "arabic",
+    appName: "الكتاب المقدس (Arabic Bible quick)",
+    storeName: "الكتاب المقدس",
+    androidPackage: "com.gyc.ace.arabic_quick",
+    developerName: DEVELOPER,
+    legalEntity: DEVELOPER,
+    contactEmail: EMAIL,
+    updated: "December 8, 2026",
+    icon: "/apps/arabic/icon.png",
+    projectUrl: "/projects/arabic",
+  },
+  {
     slug: "quick",
     appName: "Bible KJV Quick",
     storeName: "Bible KJV Quick",

@@ -6,7 +6,7 @@ import { versions } from "@/lib/versions";
 export const metadata: Metadata = {
   title: "Versions",
   description:
-    "Word Rhythm across every translation — KJV, ASV, WEB, Biblia RVR, 和合本, Bíblia AA, Louis Segond, Lutherbibel, Yorùbá + KJV, Igbo + KJV and the Kiswahili Bible.",
+    "Word Rhythm across every translation — KJV, ASV, WEB, Biblia RVR, 和合本, Bíblia AA, Louis Segond, Lutherbibel, Yorùbá + KJV, Igbo + KJV, the Kiswahili Bible and the Arabic SVD Bible.",
   alternates: { canonical: "/versions" },
 };
 

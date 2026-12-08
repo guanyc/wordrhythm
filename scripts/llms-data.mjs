@@ -197,6 +197,23 @@ export const versions = [
     noSlots: true,
     package: "com.gyc.ace.sv1917_quick",
   },
+  {
+    // Same Quick lineage as Sv1917: reader only, no devotional slots. Arabic is
+    // the default interface language, but the Scripture text is Arabic only —
+    // the summary must not imply an English or parallel text.
+    slug: "arabic",
+    name: "الكتاب المقدس",
+    listing: "Word Rhythm: Arabic Bible",
+    summary:
+      "focused offline reader for the Smith–Van Dyck Arabic Bible of 1865, with diacritic-insensitive Arabic search, highlights, tags, memorization and reading plans but no devotional slots",
+    language: "العربية",
+    lang: "ar",
+    status: "planned",
+    audio: "tts",
+    audioNote: "text-to-speech audio",
+    noSlots: true,
+    package: "com.gyc.ace.arabic_quick",
+  },
 ];
 
 /** The four daily slots, matching `DAILY_SLOTS` in lib/versions.ts. */

@@ -1,8 +1,8 @@
 # Word Rhythm
 
-> Scripture for the rhythm of everyday life. A family of 13 Android Bible apps
-> — KJV Bible, ASV Bible, WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Bible Louis Segond 1910, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick — 12 built around
-> 4 daily touchpoints (morning, day, evening, sleep) and 1 focused reader without devotional slots.
+> Scripture for the rhythm of everyday life. A family of 14 Android Bible apps
+> — KJV Bible, ASV Bible, WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Bible Louis Segond 1910, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس — 12 built around
+> 4 daily touchpoints (morning, day, evening, sleep) and 2 focused readers without devotional slots.
 
 ## Daily rhythm
 
@@ -17,7 +17,7 @@ The fourth slot is a real slot, not a synonym for the third: it opens in the
 evening and runs past midnight. Each of these apps has before-bed devotional
 content — the label is localised (Sleep, Sleep, Sleep, Noche, 睡前, Noite, Nuit, Nacht, Sleep, Sleep, Usiku, Bacci).
 
-Svenska 1917 Bible quick is a focused reader without devotional slots: just reading, search, highlights and memorization.
+Svenska 1917 Bible quick and الكتاب المقدس are focused readers without devotional slots: just reading, search, highlights and memorization.
 
 Each devotional follows the same shape: time window, theme tag, the verse with
 its reference, what the verse says, how to reflect, and a short prayer.
@@ -28,7 +28,7 @@ Audio is the feature that differs between apps:
 
 - **Sleep Audio — KJV Bible only.** Gentle nighttime Scripture
   reading with soft pacing and quiet pauses, plus peaceful background sounds.
-- **Text-to-speech — WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick.** Read-aloud Scripture playback.
+- **Text-to-speech — WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس.** Read-aloud Scripture playback.
 - **No audio — ASV Bible, Bible Louis Segond 1910.** Reading and devotionals only.
 
 Every devotional app has all 4 slots, including the sleep slot.
@@ -49,6 +49,7 @@ Only KJV Bible ships the dedicated Sleep Audio track.
 - [Word Rhythm: Swahili Bible](https://wordrhythm.app/versions/swahili) (Kiswahili) — the complete Neno (Open Kiswahili Contemporary Version) offline, with a Kiswahili interface, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.swahili)
 - [Word Rhythm: Hausa Bible](https://wordrhythm.app/versions/hausa) (Hausa) — the complete Biblica Open Hausa Contemporary Bible, offline, with a Hausa interface, four daily slots, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.hausa)
 - [Svenska 1917 Bible quick](https://wordrhythm.app/versions/sv1917-quick) (Svenska) — focused offline reader for the 1917 Swedish Bible, with fast search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. *(coming soon to Google Play)*
+- [Word Rhythm: Arabic Bible](https://wordrhythm.app/versions/arabic) (العربية) — focused offline reader for the Smith–Van Dyck Arabic Bible of 1865, with diacritic-insensitive Arabic search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. *(coming soon to Google Play)*
 - [All versions](https://wordrhythm.app/versions)
 
 ## Bible verses by feeling
@@ -177,9 +178,9 @@ the link above.
 ## Facts
 
 - Platform: Android only. Fully offline reading. No account required.
-- 4 daily slots in 12 apps: morning, day, evening, sleep; Svenska 1917 Bible quick has none.
+- 4 daily slots in 12 apps: morning, day, evening, sleep; Svenska 1917 Bible quick and الكتاب المقدس have none.
 - Reading plans and memorization are available in every app; Take a Break is also a standalone app.
-- Audio varies: Sleep Audio (KJV Bible), text-to-speech (WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick), or none (ASV Bible, Bible Louis Segond 1910).
+- Audio varies: Sleep Audio (KJV Bible), text-to-speech (WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس), or none (ASV Bible, Bible Louis Segond 1910).
 - Also available as a standalone app: [Take a Break](https://wordrhythm.app/take-a-break)
 - KJV archaic-word glossary: 1439 entries, examples verified against the full KJV text.
 

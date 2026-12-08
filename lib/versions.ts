@@ -378,6 +378,31 @@ export const versions: BibleVersion[] = [
     icon: "/apps/sv1917-quick/icon.png",
     screenshots: shots("sv1917-quick"),
   },
+  {
+    // Same Quick lineage as Sv1917: a pocket reader, so no daily slots. The
+    // interface is right-to-left Arabic with an English option, but the corpus
+    // is Arabic only — the summary must never suggest otherwise.
+    //
+    // Slug is "arabic" rather than "arabic-quick" because the app links to
+    // /privacy/arabic and the version page derives its policy link from the
+    // slug. Pre-launch: no playUrl, so the detail page shows the pre-launch note.
+    slug: "arabic",
+    code: "SVD",
+    name: "الكتاب المقدس",
+    listing: "Word Rhythm: Arabic Bible",
+    storeTitle: "الكتاب المقدس",
+    language: "العربية",
+    lang: "ar",
+    summary:
+      "The complete Smith–Van Dyck Arabic Bible (1865) offline — 66 books and 31,104 vocalised verses, with normalised Arabic search, five-colour highlights, tags, memorization and reading plans.",
+    status: "planned",
+    audio: "tts",
+    dailySlots: false,
+    package: "com.gyc.ace.arabic_quick",
+    icon: "/apps/arabic/icon.png",
+    feature: "/apps/arabic/feature.png",
+    screenshots: shots("arabic"),
+  },
 ];
 
 export function getVersion(slug: string): BibleVersion | undefined {
