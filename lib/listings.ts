@@ -1450,7 +1450,102 @@ const sv1917Quick: StoreListing = {
   ],
   closing: [
     "Read. Search. Mark. Memorize.",
+    "Svenska 1917 (1917 års kyrkobibel) — public domain. Text reproduced verbatim from seven1m/open-bibles.",
     "Svenska 1917 Bibeln Snabb.",
+  ],
+};
+
+const arabicQuick: StoreListing = {
+  intro: [
+    "الكتاب المقدس is a focused, offline reader for the Smith–Van Dyck Arabic Bible of 1865 — the edition Arabic readers simply call SVD. All 66 books and 31,104 verses ship on the device, fully vocalised, so the text opens wherever you are: on a train, offline at home, or in a quiet moment at church.",
+    "It is the quick, basic member of the Word Rhythm family for Arabic readers. There is no devotional layer in the way — just a fast Bible, thoughtful study tools, and a calm right-to-left reading experience. Arabic is the default interface language; English is available in Settings.",
+  ],
+  sections: [
+    {
+      heading: "Read comfortably",
+      blocks: [
+        {
+          list: [
+            "Continue Reading opens exactly where you left off",
+            "Right-to-left reading view with adjustable font size and font family",
+            "Light and dark themes, with a Words of Christ in red setting",
+            "Book / chapter / verse locator for instant navigation",
+            "Chapter navigation buttons and a focused reading mode",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Find a verse quickly",
+      blocks: [
+        {
+          list: [
+            "Full-text search across the whole Bible",
+            "Search ignores the vowels — الله finds ٱللهُ — while the printed text keeps every haraka",
+            "Phrase, prefix and exclusion operators, grouped results by book, plus search history",
+            "Sixty ready-made topic searches in Arabic, such as love, faith, hope and salvation",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Mark what matters",
+      blocks: [
+        {
+          list: [
+            "Five highlight colours with a clear meaning: Christ and gospel, God and promise, life and growth, hope and eternity, warning and sin",
+            "Favourites, bookmarks and personal notes",
+            "Topic, Doctrine and Life tags stored under stable English keys with Arabic labels, so your data survives a language switch and a restore",
+            "Highlights list with colour filters",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Remember Scripture",
+      blocks: [
+        {
+          list: [
+            "Step-by-step review with the text hidden",
+            "Clear in-progress and mastered states",
+            "Filter and sort your memorized verses",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Keep reading",
+      blocks: [
+        {
+          list: [
+            "Nineteen reading plans named in Arabic, from the three-year sequential plan to M'Cheyne, the New Testament in 100 days, Psalms and Proverbs",
+            "Reading statistics, streaks and progress",
+            "Home-screen widgets with the daily verse or a favourite verse",
+            "Optional on-device text-to-speech with selectable voice, rate and pitch",
+            "Share verses as text or images",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Privacy and data",
+      blocks: [
+        {
+          list: [
+            "All reading data is stored locally on your device; there is no in-app cloud backup or sync",
+            "Manual backup and restore to a file you choose through the system picker",
+            "Text-to-speech uses the Android system engine and the Arabic voice on your device",
+            "Analytics and crash reports are on by default and can be switched off in Settings → Other Settings",
+            "Advertising is consent-gated where required, with a Privacy Options entry in Settings",
+          ],
+        },
+      ],
+    },
+  ],
+  closing: [
+    "Read. Search. Mark. Memorize.",
+    "Smith–Van Dyck Arabic Bible (1865) — public domain.",
+    "الكتاب المقدس (Arabic Bible quick).",
   ],
 };
 
@@ -1466,7 +1561,8 @@ export const listings: Record<string, StoreListing> = {
   yoruba,
   igbo,
   swahili,
-  sv1917Quick,
+  "sv1917-quick": sv1917Quick,
+  arabic: arabicQuick,
 };
 
 export function getListing(slug: string): StoreListing | undefined {

@@ -20,7 +20,7 @@ const features = [
   },
   {
     title: "Find a verse fast",
-    body: "Book / chapter / verse locator, nineteen topic presets in Arabic, search history and a Continue Reading tile that opens the last chapter immediately.",
+    body: "Book / chapter / verse locator, sixty topic presets in Arabic, search history and a Continue Reading tile that opens the last chapter immediately.",
   },
   {
     title: "Highlights with meaning",
@@ -32,7 +32,7 @@ const features = [
   },
   {
     title: "Memorize at your pace",
-    body: "Four levels, hide-the-text review, and a plain in-progress / mastered state for every verse you keep — alongside bookmarks, favourites and notes.",
+    body: "Step-by-step review with the text hidden, and a plain in-progress / mastered state for every verse you keep — alongside bookmarks, favourites and notes.",
   },
 ];
 
