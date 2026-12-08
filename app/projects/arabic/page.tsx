@@ -182,7 +182,7 @@ export default function ArabicQuickPage() {
           <div>
             <dt className="font-semibold">Build</dt>
             <dd className="mt-1 text-muted">
-              Java / XML · minSdk 24 · targetSdk 37
+              Java / XML · minSdk 26 · targetSdk 37
             </dd>
           </div>
         </dl>
