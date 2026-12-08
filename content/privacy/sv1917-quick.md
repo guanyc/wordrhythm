@@ -8,6 +8,8 @@ The identifiers in this policy should match the Google Play store listing for th
 
 **Svenska 1917 Bible quick** (“we”, “our”, or “the App”) values your privacy. This Privacy Policy explains how information is handled when you use the App.
 
+The App carries one translation: Svenska 1917 (1917 års kyrkobibel), which is in the public domain. Its text ships inside the App and is reproduced verbatim from `seven1m/open-bibles` (`swe-swedish.osis.xml`); reading a verse never sends it to us or to anyone else.
+
 ## 1. Information We Collect
 
 ### a) Reading Data (on your device)
