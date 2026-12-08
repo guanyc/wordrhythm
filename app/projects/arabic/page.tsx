@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const features = [
   {
     title: "Arabic set as Arabic",
-    body: "The full text ships vocalised and right-to-left: harakat, alef wasla and Arabic punctuation stay on the page instead of being flattened into a search index.",
+    body: "The full text ships vocalised and right-to-left: harakat, alef wasla and Arabic punctuation stay on the page instead of being flattened into a search index. Two faces come with the app — Amiri for Scripture and IBM Plex Sans Arabic — both carrying the whole SVD corpus, so the page looks the same on every phone.",
   },
   {
     title: "Search that ignores diacritics",
@@ -38,9 +38,11 @@ const features = [
 
 const shots = [
   { src: "/apps/arabic/01.jpg", alt: "Arabic reading view with vocalised text" },
-  { src: "/apps/arabic/02.jpg", alt: "Arabic topic presets on the search screen" },
-  { src: "/apps/arabic/03.jpg", alt: "Grouped search results in Arabic" },
-  { src: "/apps/arabic/04.jpg", alt: "Five-colour highlight dialog" },
+  { src: "/apps/arabic/02.jpg", alt: "Font family picker with Amiri and IBM Plex Sans Arabic" },
+  { src: "/apps/arabic/03.jpg", alt: "Arabic topic presets on the search screen" },
+  { src: "/apps/arabic/04.jpg", alt: "Grouped search results in Arabic" },
+  { src: "/apps/arabic/05.jpg", alt: "Five-colour highlight dialog" },
+  { src: "/apps/arabic/06.jpg", alt: "A day from an activated reading plan" },
 ];
 
 export default function ArabicQuickPage() {
@@ -129,7 +131,7 @@ export default function ArabicQuickPage() {
           Captured with the network disabled, so no advertising appears in the
           interface.
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {shots.map((shot) => (
             <Image
               key={shot.src}

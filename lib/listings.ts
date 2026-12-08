@@ -1467,7 +1467,7 @@ const arabicQuick: StoreListing = {
         {
           list: [
             "Continue Reading opens exactly where you left off",
-            "Right-to-left reading view with adjustable font size and font family",
+            "Right-to-left reading view with adjustable font size and font family — Amiri and IBM Plex Sans Arabic both ship with the app",
             "Light and dark themes, with a Words of Christ in red setting",
             "Book / chapter / verse locator for instant navigation",
             "Chapter navigation buttons and a focused reading mode",
