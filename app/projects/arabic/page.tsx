@@ -41,7 +41,10 @@ const shots = [
   { src: "/apps/arabic/02.jpg", alt: "Font family picker with Amiri and IBM Plex Sans Arabic" },
   { src: "/apps/arabic/03.jpg", alt: "Arabic topic presets on the search screen" },
   { src: "/apps/arabic/04.jpg", alt: "Grouped search results in Arabic" },
-  { src: "/apps/arabic/05.jpg", alt: "Five-colour highlight dialog" },
+  {
+    src: "/apps/arabic/05.jpg",
+    alt: "Five-colour highlight dialog, each colour labelled with what it marks",
+  },
   { src: "/apps/arabic/06.jpg", alt: "A day from an activated reading plan" },
 ];
 
