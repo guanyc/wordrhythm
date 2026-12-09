@@ -17,10 +17,10 @@ The App stores the Bible text and your reading data locally on your device: read
 
 Search history and recently opened passages are also kept locally so the locator and search screens can show them back to you. This local storage is separate from the usage telemetry described below, which can send truncated search terms and references to opened passages to Firebase.
 
-There is **no app account, in-app cloud backup or cloud sync**. Bookmarks, notes and other saved reading records are not a synchronized cloud library. Android's own device backup may still apply according to your device settings and Google account configuration, except for the temporary purchase tokens described below.
+There is **no app account, in-app cloud backup or cloud sync**. Bookmarks, notes and other saved reading records are not a synchronized cloud library. Android's own device backup may still apply according to your device settings and Google account configuration, The App's own purchase data is not included in it.
 
 ### b) Manual Backup and Restore
-The App can export your reading data to a single file in a folder you choose through the system file picker, and read such a file back when you restore. The file stays wherever you put it; it is not sent to us. On Android 12 and earlier the App requests storage access for this purpose only. Temporary purchase tokens are excluded from these exports and from Android backup.
+The App can export your reading data to a single file in a folder you choose through the system file picker, and read such a file back when you restore. The file stays wherever you put it; it is not sent to us. On Android 12 and earlier the App requests storage access for this purpose only. Support purchases are not part of these exports.
 
 ### c) Analytics & Crash Reporting
 The App uses **Google Firebase** to improve stability and the reading experience. Both features are **on by default**, not opt-in, and can be switched off independently in **Settings → Other Settings**.
@@ -39,36 +39,37 @@ The App contains **no advertising**. It does not include an advertising SDK, doe
 Text-to-speech uses the Android system TTS engine and the Arabic voice available on your device. The App does not record your voice and does not send Scripture text to a server of its own.
 
 ### f) Optional Support Purchases
-The App is free and complete without paying. Settings offers **two optional, consumable one-time support products**, `donation_1` and `donation_5`, through **Google Play Billing**. Either can be purchased again after its previous purchase has been processed. They provide voluntary support for development and maintenance, not charitable or tax-exempt donations.
+The App is free and complete without paying. Settings offers **three optional, non-consumable one-time support products**, `support1`, `support2` and `support5`, through **Google Play Billing**, each unlocking one commemorative medal in the App. A fourth tier, the Grand Slam medal, is shown for reference only and cannot be purchased yet. Each product can be bought once per Google Play account and never has to be bought again. They provide voluntary support for development and maintenance, not charitable or tax-exempt donations.
 
-* **No paid benefits:** there is no subscription, app account, credit balance or paid feature. Thank-you text is transaction feedback only, not a digital item or an entitlement. There is no developer-run purchase backend.
+* **No paid benefits:** the medal is a thank-you marker, not a subscription, app account, credit balance, unlockable content or paid feature. There is no developer-run purchase backend.
 * **Payment and price:** Google Play processes the payment; the App does not read or store payment-card details. The App shows the current local-currency unit price returned by Google Play, not a fixed dollar price. Google Play's checkout shows the amount to pay; the App does not calculate or infer the total actually charged.
-* **One product per checkout:** you can buy either product in separate purchases, repeating the same choice or alternating between them. Where Google Play offers it, its payment screen lets you buy multiple units of the same product in one order. There is no mixed-product cart or in-app quantity selector. The quantity comes from Google's purchase record, not the number in the product identifier.
-* **Temporary local order data:** the App receives purchase information, including the purchase token, product identifier, quantity and purchase status. A raw token awaiting consumption is kept temporarily in local storage excluded from backup and used with Google Play to finish processing that order. Each token is consumed once for the whole order, including all units reported by Google Play. After successful consumption, the raw token is removed and a local token hash, product identifier and quantity are retained to prevent duplicate processing.
+* **One product per checkout:** each product is a single item bought on its own. There is no in-app quantity selector and no mixed-product cart, and once a medal is owned Google Play refuses the repeat purchase instead of charging again.
+* **Acknowledgement and local record:** the App receives purchase information, including the purchase token, product identifier and purchase status. It acknowledges the purchase with Google Play, which finalises the transaction, and stores only the earned medal in a local preference file. No raw purchase tokens are kept, and no consumption call is used for these non-consumable products.
 * **Purchase history and telemetry:** Google Play retains purchase records under its own policies. Not accessing your card details does not mean that no purchase history is processed, or that Firebase cannot collect automatic purchase events as described above.
-* **History and refunds:** local support records are not a restorable account history. We do not promise to restore consumed-purchase history after clearing app data, uninstalling, reinstalling or changing devices. Google Play's purchase history and refund process are separate from these local records.
+* **Restoring after reinstall:** Google Play stays the record of what you own. On a new install or device the App queries Google Play for your owned products and shows the medals again, so a reinstall or a new device does not mean paying twice.
+* **History and refunds:** the local medal list is only a cache, so clearing app data can hide a medal until the App next asks Google Play. The purchase itself, the payment history and refund handling stay with Google Play; we have no access to them.
 
 ## 2. How We Use Information
 
 Local reading data provides the reading experience: remembering where you were, showing your notes and marks, and building on-device statistics. Separately, analytics and crash information sent to Firebase helps us understand usage and investigate stability problems; it can include the search and passage activity described above.
 
-Purchase information is used to complete each support transaction, record its quantity, prevent duplicate processing and show transaction feedback. It does not unlock features or create a credit balance.
+Purchase information is used to acknowledge each support transaction, remember which medal was earned and show transaction feedback. It does not unlock features or create a credit balance.
 
 ## 3. Data Sharing
 
 Information is exchanged with third-party services as described in this policy:
 
 * **Google Firebase:** usage analytics and crash diagnostics, including identifiers and possible automatic purchase events. The Settings switches control collection but do not erase data already sent.
-* **Google Play and Android backup services:** app distribution, in-app review, support payments and purchase records, and device backup where enabled. Temporary purchase tokens are excluded from backup.
+* **Google Play and Android backup services:** app distribution, in-app review, support payments and purchase records, and device backup where enabled. The local medal cache may be included in device backup.
 
 These services process information under their own privacy policies and applicable service settings, which govern retention and further processing or sharing. Having no app account does not make this information anonymous or prevent events from being associated through identifiers.
 
 ## 4. Your Choices & Controls
 
 * **Analytics and crash reports:** switch either one off in *Settings → Other Settings*. Both are on initially; disabling them is not a request to delete information already held by Google and does not guarantee an immediate stop to every SDK transmission.
-* **Purchases:** support is voluntary and can be repeated; there is no automatic renewal. Review Google Play's payment screen before confirming. Use Google Play for purchase history, refund requests and payment questions.
+* **Purchases:** support is voluntary, each medal product can be bought once, and there is no automatic renewal. Review Google Play's payment screen before confirming. Use Google Play for purchase history, refund requests and payment questions.
 * **Backups:** manual export and restore only happen when you start them; the file is written where you choose. Deleting the App does not delete exported files or copies in a backup destination you selected.
-* **Local data and support history:** clearing app data or uninstalling removes the App's local records, including temporary purchase tokens and local deduplication records. This can interrupt unfinished purchase processing. Android backup copies, if any, are managed through your Google account; reinstalling may restore backed-up reading data but is not a way to restore consumed support purchases.
+* **Local data and support history:** clearing app data or uninstalling removes the App's local records, including the cached medal list, so the medals are read from Google Play again on the next launch. Android backup copies, if any, are managed through your Google account; reinstalling may restore backed-up reading data, and owned medals come back from Google Play regardless.
 * **Information already sent:** clearing app data, uninstalling or disabling telemetry does not itself delete Firebase data or Google Play purchase records. Contact us with privacy questions or requests; available deletion options and retention depend on the relevant service and applicable requirements, and immediate or complete deletion is not guaranteed.
 * **Language:** the interface can be switched between Arabic and English; this only changes display language. Tags keep English keys underneath so a backup restored after a language change still matches.
 
