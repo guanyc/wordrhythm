@@ -249,8 +249,9 @@ export const privacyPolicies: PrivacyPolicy[] = [
     // first. No advertising at all (AdMob, the UMP consent form and the AD_ID
     // permission were removed); analytics and crash reporting are ON by default
     // with separate Settings switches. Backup is a user-exported JSON file.
-    // The support contract uses Play Billing 8.3.0: donation_1 and donation_5
-    // are repeatable consumable one-time purchases, with no paid benefits.
+    // The support contract uses Play Billing 8.3.0: support1 / support2 / support5
+    // are non-consumable one-time purchases, each unlocking one commemorative
+    // medal, with no paid benefits.
     // Pure-support policy eligibility still needs confirmation before release.
     //
     // The slug is "arabic" because the app's SettingsFragment opens
@@ -262,7 +263,7 @@ export const privacyPolicies: PrivacyPolicy[] = [
     developerName: DEVELOPER,
     legalEntity: DEVELOPER,
     contactEmail: EMAIL,
-    updated: "December 8, 2026",
+    updated: "December 9, 2026",
     icon: "/apps/arabic/icon.png",
     projectUrl: "/projects/arabic",
   },
