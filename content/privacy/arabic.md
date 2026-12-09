@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective Date:** December 8, 2026
+**Effective Date:** December 9, 2026
 
 This Privacy Policy applies only to the mobile app identified below.
 
@@ -49,6 +49,13 @@ The App is free and complete without paying. Settings offers **three optional, n
 * **Restoring after reinstall:** Google Play stays the record of what you own. On a new install or device the App queries Google Play for your owned products and shows the medals again, so a reinstall or a new device does not mean paying twice.
 * **History and refunds:** the local medal list is only a cache, so clearing app data can hide a medal until the App next asks Google Play. The purchase itself, the payment history and refund handling stay with Google Play; we have no access to them.
 
+### g) Emailing the Developer
+
+The support dialog offers a button that opens your own mail app with a pre-written message. Nothing is sent, and no address is known to us, until you press send there. The App stores no email address, keeps no contact list, and is never told that you wrote.
+
+If you do send the message, your address and whatever you write reach the developer's mailbox so that we can reply. The message contains one optional line, unticked by default, that you may tick to agree to be emailed about future updates and important news. Ticking it is consent for those occasional notes only: it is not a newsletter subscription, the App itself never sends anything, and the choice can be withdrawn by replying to any note and asking to stop.
+
+
 ## 2. How We Use Information
 
 Local reading data provides the reading experience: remembering where you were, showing your notes and marks, and building on-device statistics. Separately, analytics and crash information sent to Firebase helps us understand usage and investigate stability problems; it can include the search and passage activity described above.
@@ -60,7 +67,7 @@ Purchase information is used to acknowledge each support transaction, remember w
 Information is exchanged with third-party services as described in this policy:
 
 * **Google Firebase:** usage analytics and crash diagnostics, including identifiers and possible automatic purchase events. The Settings switches control collection but do not erase data already sent.
-* **Google Play and Android backup services:** app distribution, in-app review, support payments and purchase records, and device backup where enabled. The local medal cache may be included in device backup.
+* **Google Play and Android backup services:** app distribution, in-app review, support payments and purchase records, and device backup where enabled. Reading data may be included in device backup, but the local medal cache is deliberately excluded from both cloud backup and device transfer, so a restored backup can never show a medal that Google Play has no record of on that account.
 
 These services process information under their own privacy policies and applicable service settings, which govern retention and further processing or sharing. Having no app account does not make this information anonymous or prevent events from being associated through identifiers.
 
@@ -72,6 +79,7 @@ These services process information under their own privacy policies and applicab
 * **Local data and support history:** clearing app data or uninstalling removes the App's local records, including the cached medal list, so the medals are read from Google Play again on the next launch. Android backup copies, if any, are managed through your Google account; reinstalling may restore backed-up reading data, and owned medals come back from Google Play regardless.
 * **Information already sent:** clearing app data, uninstalling or disabling telemetry does not itself delete Firebase data or Google Play purchase records. Contact us with privacy questions or requests; available deletion options and retention depend on the relevant service and applicable requirements, and immediate or complete deletion is not guaranteed.
 * **Language:** the interface can be switched between Arabic and English; this only changes display language. Tags keep English keys underneath so a backup restored after a language change still matches.
+* **Emails and update notes:** contact is entirely up to you. If a message was sent and you no longer want notes about updates, reply to any note and ask to stop; the address is not used for anything else.
 
 ## 5. Data Security
 
