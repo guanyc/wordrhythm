@@ -237,6 +237,8 @@ export const privacyPolicies: PrivacyPolicy[] = [
     appName: "Svenska 1917 Bible quick",
     storeName: "Svenska 1917 Bible quick",
     androidPackage: "com.gyc.ace.sv1917_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.sv1917_quick",
     developerName: DEVELOPER,
     legalEntity: DEVELOPER,
     contactEmail: EMAIL,
@@ -260,6 +262,8 @@ export const privacyPolicies: PrivacyPolicy[] = [
     appName: "الكتاب المقدس (Arabic Bible quick)",
     storeName: "الكتاب المقدس",
     androidPackage: "com.gyc.ace.arabic_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.arabic_quick",
     developerName: DEVELOPER,
     legalEntity: DEVELOPER,
     contactEmail: EMAIL,

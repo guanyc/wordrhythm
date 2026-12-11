@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { attributedPlayUrl } from "@/lib/play";
+import { getVersion } from "@/lib/versions";
 
 export const metadata: Metadata = {
   title: "الكتاب المقدس — Arabic Bible quick",
@@ -191,9 +193,19 @@ export default function ArabicQuickPage() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href={attributedPlayUrl(
+            getVersion("arabic")?.playUrl,
+            "arabic",
+            "project-page",
+          )}
+          className="inline-flex items-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-card transition-transform hover:-translate-y-0.5"
+        >
+          Get it on Google Play
+        </a>
         <Link
           href="/privacy/arabic"
-          className="inline-flex items-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-card transition-transform hover:-translate-y-0.5"
+          className="text-sm font-semibold text-brand hover:underline"
         >
           Privacy policy
         </Link>

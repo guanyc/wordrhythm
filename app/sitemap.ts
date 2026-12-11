@@ -98,6 +98,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    // The positioning page the version grid links to. It ranks above
+    // individual version pages because it explains the model they belong to.
+    {
+      url: `${BASE}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...versionPages,
     {
       url: `${BASE}/blog`,

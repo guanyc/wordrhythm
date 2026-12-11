@@ -33,6 +33,9 @@ export default function Footer() {
             <Link href="/blog" className="hover:text-ink">
               Guides
             </Link>
+            <Link href="/about" className="hover:text-ink">
+              About
+            </Link>
             <Link href="/privacy" className="hover:text-ink">
               Privacy
             </Link>

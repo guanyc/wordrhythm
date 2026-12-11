@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import RhythmFlow from "@/components/RhythmFlow";
 import Screenshots from "@/components/Screenshots";
@@ -87,6 +88,19 @@ export default function HomePage() {
           {versions.map((v) => (
             <VersionCard key={v.slug} version={v} />
           ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/5 bg-surface px-5 py-4">
+          <p className="max-w-xl text-sm text-muted">
+            Different languages need different devotionals, search rules and
+            study questions — not just a different text.
+          </p>
+          <Link
+            href="/about"
+            className="text-sm font-semibold text-brand hover:underline"
+          >
+            Why one app per language →
+          </Link>
         </div>
       </section>
 

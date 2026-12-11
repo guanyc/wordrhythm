@@ -221,6 +221,7 @@ the link above.
 - Reading plans and memorization are available in every app; Take a Break is also a standalone app.
 - Audio varies: Sleep Audio (${list(byAudio("sleep"))}), text-to-speech (${list(byAudio("tts"))}), or none (${list(byAudio("none"))}).
 - Also available as a standalone app: [Take a Break](${HOST}/take-a-break)
+- Why each language has its own app: [the per-language model](${HOST}/about) — devotionals, search rules, review questions and interface are built for the language, not translated into it.
 - KJV archaic-word glossary: ${allWords.length} entries, examples verified against the full KJV text.
 
 ## Guides

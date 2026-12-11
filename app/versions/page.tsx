@@ -21,6 +21,11 @@ export default function VersionsPage() {
         One calm daily companion, available across the translations you love.
         {live > 0 && ` ${live} ${live === 1 ? "version is" : "versions are"} available now.`}
       </p>
+      <p className="mt-3 text-sm">
+        <Link href="/about" className="font-semibold text-brand hover:underline">
+          Why each language gets its own app →
+        </Link>
+      </p>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {versions.map((v) => (

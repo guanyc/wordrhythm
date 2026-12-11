@@ -183,7 +183,7 @@ export const versions = [
   {
     // Quick lineage: a single-text pocket reader, not a devotional app. Keep it
     // in the same data source as the version grid, but do not claim four slots.
-    // Pre-launch on Play, so status stays "planned" and llms.mjs says coming soon.
+    // Live on Play since 2026-12; status omitted so llms.mjs prints the link.
     slug: "sv1917-quick",
     name: "Svenska 1917 Bible quick",
     listing: "Svenska 1917 Bible quick",
@@ -191,7 +191,6 @@ export const versions = [
       "focused offline reader for the 1917 Swedish Bible, with fast search, highlights, tags, memorization and reading plans but no devotional slots",
     language: "Svenska",
     lang: "sv",
-    status: "planned",
     audio: "tts",
     audioNote: "text-to-speech audio",
     noSlots: true,
@@ -200,7 +199,8 @@ export const versions = [
   {
     // Same Quick lineage as Sv1917: reader only, no devotional slots. Arabic is
     // the default interface language, but the Scripture text is Arabic only —
-    // the summary must not imply an English or parallel text.
+    // the summary must not imply an English or parallel text. Live on Play
+    // since 2026-12; status omitted so llms.mjs prints the store link.
     slug: "arabic",
     name: "الكتاب المقدس",
     listing: "Word Rhythm: Arabic Bible",
@@ -208,7 +208,6 @@ export const versions = [
       "focused offline reader for the Smith–Van Dyck Arabic Bible of 1865, with diacritic-insensitive Arabic search, highlights, tags, memorization and reading plans but no devotional slots",
     language: "العربية",
     lang: "ar",
-    status: "planned",
     audio: "tts",
     audioNote: "text-to-speech audio",
     noSlots: true,

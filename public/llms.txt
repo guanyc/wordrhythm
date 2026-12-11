@@ -48,8 +48,8 @@ Only KJV Bible ships the dedicated Sleep Audio track.
 - [Word Rhythm: Igbo + KJV](https://wordrhythm.app/versions/igbo) (Igbo & English) — the Open Igbo Contemporary Bible and the KJV side by side, fully offline, with red letter from the Igbo text's own speaker markers, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.igbo)
 - [Word Rhythm: Swahili Bible](https://wordrhythm.app/versions/swahili) (Kiswahili) — the complete Neno (Open Kiswahili Contemporary Version) offline, with a Kiswahili interface, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.swahili)
 - [Word Rhythm: Hausa Bible](https://wordrhythm.app/versions/hausa) (Hausa) — the complete Biblica Open Hausa Contemporary Bible, offline, with a Hausa interface, four daily slots, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.hausa)
-- [Svenska 1917 Bible quick](https://wordrhythm.app/versions/sv1917-quick) (Svenska) — focused offline reader for the 1917 Swedish Bible, with fast search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. *(coming soon to Google Play)*
-- [Word Rhythm: Arabic Bible](https://wordrhythm.app/versions/arabic) (العربية) — focused offline reader for the Smith–Van Dyck Arabic Bible of 1865, with diacritic-insensitive Arabic search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. *(coming soon to Google Play)*
+- [Svenska 1917 Bible quick](https://wordrhythm.app/versions/sv1917-quick) (Svenska) — focused offline reader for the 1917 Swedish Bible, with fast search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.sv1917_quick)
+- [Word Rhythm: Arabic Bible](https://wordrhythm.app/versions/arabic) (العربية) — focused offline reader for the Smith–Van Dyck Arabic Bible of 1865, with diacritic-insensitive Arabic search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.arabic_quick)
 - [All versions](https://wordrhythm.app/versions)
 
 ## Bible verses by feeling
@@ -182,6 +182,7 @@ the link above.
 - Reading plans and memorization are available in every app; Take a Break is also a standalone app.
 - Audio varies: Sleep Audio (KJV Bible), text-to-speech (WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس), or none (ASV Bible, Bible Louis Segond 1910).
 - Also available as a standalone app: [Take a Break](https://wordrhythm.app/take-a-break)
+- Why each language has its own app: [the per-language model](https://wordrhythm.app/about) — devotionals, search rules, review questions and interface are built for the language, not translated into it.
 - KJV archaic-word glossary: 1439 entries, examples verified against the full KJV text.
 
 ## Guides

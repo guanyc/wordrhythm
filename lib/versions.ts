@@ -360,8 +360,8 @@ export const versions: BibleVersion[] = [
   {
     // Quick lineage: a single-text pocket reader, not a devotional app. Keep it
     // in the versions grid so it is discoverable next to the full translations,
-    // but do not claim the four daily slots it does not have. No playUrl yet —
-    // the store listing is not live, so the detail page shows the pre-launch note.
+    // but do not claim the four daily slots it does not have. Live on Play since
+    // 2026-12 — the listing resolves to "Svenska 1917 Bible quick".
     slug: "sv1917-quick",
     code: "SV1917",
     name: "Svenska 1917 Bible quick",
@@ -371,10 +371,12 @@ export const versions: BibleVersion[] = [
     lang: "sv",
     summary:
       "A focused offline reader for the 1917 Swedish Bible — 66 books and 31,152 verses, with fast search, five-colour highlights, tags, memorization and reading plans.",
-    status: "planned",
+    status: "live",
     audio: "tts",
     dailySlots: false,
     package: "com.gyc.ace.sv1917_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.sv1917_quick",
     icon: "/apps/sv1917-quick/icon.png",
     screenshots: shots("sv1917-quick"),
   },
@@ -385,7 +387,7 @@ export const versions: BibleVersion[] = [
     //
     // Slug is "arabic" rather than "arabic-quick" because the app links to
     // /privacy/arabic and the version page derives its policy link from the
-    // slug. Pre-launch: no playUrl, so the detail page shows the pre-launch note.
+    // slug. Live on Play since 2026-12, listed as "الكتاب المقدس".
     slug: "arabic",
     code: "SVD",
     name: "الكتاب المقدس",
@@ -395,10 +397,12 @@ export const versions: BibleVersion[] = [
     lang: "ar",
     summary:
       "The complete Smith–Van Dyck Arabic Bible (1865) offline — 66 books and 31,104 vocalised verses, with normalised Arabic search, five-colour highlights, tags, memorization and reading plans.",
-    status: "planned",
+    status: "live",
     audio: "tts",
     dailySlots: false,
     package: "com.gyc.ace.arabic_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.arabic_quick",
     icon: "/apps/arabic/icon.png",
     feature: "/apps/arabic/feature.png",
     screenshots: shots("arabic"),
