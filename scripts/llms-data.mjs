@@ -13,9 +13,9 @@ const BLOG_DIR = path.join(process.cwd(), "content", "blog");
  * edit both and let the check catch a missed one.
  *
  * `audio` values must match `AudioSupport` in lib/versions.ts:
- *   "sleep" = TTS plus a dedicated Sleep Audio track — KJV only so far
+ *   "sleep" = TTS plus a dedicated Sleep Audio track — KJV and 和合本 so far
  *   "tts"   = text-to-speech playback
- *   "none"  = reading and devotionals only
+ *   "none"  = reading and devotionals only (no app uses this today)
  */
 export const versions = [
   {
@@ -40,8 +40,8 @@ export const versions = [
       "scholarly American Standard Version, reading and devotionals only",
     language: "English",
     lang: "en",
-    audio: "none",
-    audioNote: "Text only, no audio",
+    audio: "tts",
+    audioNote: "text-to-speech audio",
     sleepLabel: "Sleep",
     package: "com.gyc.ace.asv",
   },
@@ -76,8 +76,8 @@ export const versions = [
     summary: "和合本圣经（中文），含清晨、白天、夜晚与睡前四个时段",
     language: "中文",
     lang: "zh-Hans",
-    audio: "tts",
-    audioNote: "TTS 朗读",
+    audio: "sleep",
+    audioNote: "睡前音频：轻柔的中文经文朗读与背景音",
     sleepLabel: "睡前",
     package: "com.gyc.ace.bible",
   },
@@ -101,8 +101,8 @@ export const versions = [
       "LSG 1910 hors ligne, méditation, plans de lecture et recherche",
     language: "Français",
     lang: "fr",
-    audio: "none",
-    audioNote: "Texte uniquement, sans audio",
+    audio: "tts",
+    audioNote: "text-to-speech audio",
     sleepLabel: "Nuit",
     package: "com.gyc.ace.lsg",
   },
@@ -128,7 +128,9 @@ export const versions = [
     language: "Yorùbá & English",
     lang: "yo",
     audio: "tts",
-    audioNote: "text-to-speech audio",
+    audioNote:
+      "text-to-speech where the device has a Yorùbá voice (the Android engine usually does not, in which case it reads the KJV)",
+    ttsCaveat: true,
     sleepLabel: "Sleep",
     package: "com.gyc.ace.yoruba",
   },
@@ -143,7 +145,9 @@ export const versions = [
     language: "Igbo & English",
     lang: "ig",
     audio: "tts",
-    audioNote: "text-to-speech audio",
+    audioNote:
+      "text-to-speech where the device has an Igbo voice (the Android engine usually does not, in which case it reads the KJV)",
+    ttsCaveat: true,
     sleepLabel: "Sleep",
     package: "com.gyc.ace.igbo",
   },

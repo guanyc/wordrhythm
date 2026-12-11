@@ -26,26 +26,26 @@ its reference, what the verse says, how to reflect, and a short prayer.
 
 Audio is the feature that differs between apps:
 
-- **Sleep Audio — KJV Bible only.** Gentle nighttime Scripture
+- **Sleep Audio — KJV Bible, 和合本圣经 only.** Gentle nighttime Scripture
   reading with soft pacing and quiet pauses, plus peaceful background sounds.
-- **Text-to-speech — WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس.** Read-aloud Scripture playback.
-- **No audio — ASV Bible, Bible Louis Segond 1910.** Reading and devotionals only.
+- **Text-to-speech — ASV Bible, WEB Bible, Biblia RVR, Bíblia AA, Bible Louis Segond 1910, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس.** Read-aloud Scripture playback. Yorùbá + KJV, Igbo + KJV can only voice their own text where the device has a
+  voice for that language; when it does not, they read the KJV and say so.
 
 Every devotional app has all 4 slots, including the sleep slot.
-Only KJV Bible ships the dedicated Sleep Audio track.
+Only KJV Bible, 和合本圣经 ship the dedicated Sleep Audio track.
 
 ## Apps
 
 - [Word Rhythm: KJV Bible](https://wordrhythm.app/versions/kjv) (English) — offline KJV with morning, day, evening and before-bed devotionals, reading plans and memorization, plus **Sleep Audio** — gentle nighttime Scripture reading with soft pacing and peaceful background sounds. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.kjv)
-- [Word Rhythm: ASV Bible](https://wordrhythm.app/versions/asv) (English) — scholarly American Standard Version, reading and devotionals only. Text only, no audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.asv)
+- [Word Rhythm: ASV Bible](https://wordrhythm.app/versions/asv) (English) — scholarly American Standard Version, reading and devotionals only, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.asv)
 - [Word Rhythm: WEB Bible](https://wordrhythm.app/versions/web) (English) — modern-language public-domain World English Bible, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.webu)
 - [Word Rhythm: Biblia RVR](https://wordrhythm.app/versions/rvr) (Español) — Reina-Valera with four daily slots, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.esp)
-- [Word Rhythm: 和合本圣经](https://wordrhythm.app/versions/cuv) (中文) — 和合本圣经（中文），含清晨、白天、夜晚与睡前四个时段。支持 TTS 朗读 [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.bible)
+- [Word Rhythm: 和合本圣经](https://wordrhythm.app/versions/cuv) (中文) — 和合本圣经（中文），含清晨、白天、夜晚与睡前四个时段。另有睡前音频：轻柔的夜间经文朗读与背景音 [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.bible)
 - [Word Rhythm: Bíblia AA](https://wordrhythm.app/versions/aa) (Português) — Almeida Atualizada with four daily slots, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.guanyc.ace.almeida)
-- [Word Rhythm: Louis Segond 1910](https://wordrhythm.app/versions/lsg) (Français) — LSG 1910 hors ligne, méditation, plans de lecture et recherche. Texte uniquement, sans audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.lsg)
+- [Word Rhythm: Louis Segond 1910](https://wordrhythm.app/versions/lsg) (Français) — LSG 1910 hors ligne, méditation, plans de lecture et recherche, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.lsg)
 - [Word Rhythm: Lutherbibel 1912](https://wordrhythm.app/versions/luther) (Deutsch) — Lutherbibel 1912 offline: Lesen, Andacht, Innehalten und Gebet, Bibel wird vorgelesen (TTS). [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.luther)
-- [Word Rhythm: Yorùbá + KJV](https://wordrhythm.app/versions/yoruba) (Yorùbá & English) — the Open Yoruba Contemporary Bible and the KJV side by side, fully offline, with red letter in both texts, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.yoruba)
-- [Word Rhythm: Igbo + KJV](https://wordrhythm.app/versions/igbo) (Igbo & English) — the Open Igbo Contemporary Bible and the KJV side by side, fully offline, with red letter from the Igbo text's own speaker markers, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.igbo)
+- [Word Rhythm: Yorùbá + KJV](https://wordrhythm.app/versions/yoruba) (Yorùbá & English) — the Open Yoruba Contemporary Bible and the KJV side by side, fully offline, with red letter in both texts, text-to-speech where the device has a Yorùbá voice (the Android engine usually does not, in which case it reads the KJV). [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.yoruba)
+- [Word Rhythm: Igbo + KJV](https://wordrhythm.app/versions/igbo) (Igbo & English) — the Open Igbo Contemporary Bible and the KJV side by side, fully offline, with red letter from the Igbo text's own speaker markers, text-to-speech where the device has an Igbo voice (the Android engine usually does not, in which case it reads the KJV). [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.igbo)
 - [Word Rhythm: Swahili Bible](https://wordrhythm.app/versions/swahili) (Kiswahili) — the complete Neno (Open Kiswahili Contemporary Version) offline, with a Kiswahili interface, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.swahili)
 - [Word Rhythm: Hausa Bible](https://wordrhythm.app/versions/hausa) (Hausa) — the complete Biblica Open Hausa Contemporary Bible, offline, with a Hausa interface, four daily slots, devotionals, reading plans and search, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.hausa)
 - [Svenska 1917 Bible quick](https://wordrhythm.app/versions/sv1917-quick) (Svenska) — focused offline reader for the 1917 Swedish Bible, with fast search, highlights, tags, memorization and reading plans but no devotional slots, text-to-speech audio. [Google Play](https://play.google.com/store/apps/details?id=com.gyc.ace.sv1917_quick)
@@ -180,7 +180,7 @@ the link above.
 - Platform: Android only. Fully offline reading. No account required.
 - 4 daily slots in 12 apps: morning, day, evening, sleep; Svenska 1917 Bible quick and الكتاب المقدس have none.
 - Reading plans and memorization are available in every app; Take a Break is also a standalone app.
-- Audio varies: Sleep Audio (KJV Bible), text-to-speech (WEB Bible, Biblia RVR, 和合本圣经, Bíblia AA, Lutherbibel 1912, Yorùbá + KJV, Igbo + KJV, Biblia Takatifu, Littafi Mai Tsarki, Svenska 1917 Bible quick, الكتاب المقدس), or none (ASV Bible, Bible Louis Segond 1910).
+- Audio: every app reads Scripture aloud (text-to-speech); Sleep Audio (KJV Bible, 和合本圣经) is the only dedicated track.
 - Also available as a standalone app: [Take a Break](https://wordrhythm.app/take-a-break)
 - Why each language has its own app: [the per-language model](https://wordrhythm.app/about) — devotionals, search rules, review questions and interface are built for the language, not translated into it.
 - KJV archaic-word glossary: 1439 entries, examples verified against the full KJV text.

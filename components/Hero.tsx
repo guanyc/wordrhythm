@@ -23,7 +23,7 @@ export default function Hero() {
           Read in the morning, pause during the day, reflect in the evening, settle in to sleep.
         </span>
         <span className="block">
-          Sleep Audio in the KJV app: Scripture read softly while you fall asleep.
+          Sleep Audio in the KJV and 和合本 apps: Scripture read softly while you fall asleep.
         </span>
         <span className="block">
           One calm companion across every translation.

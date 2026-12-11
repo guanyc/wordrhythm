@@ -24,8 +24,8 @@ const beats = [
   },
 ];
 
-/** The one translation that ships the dedicated Sleep Audio track. */
-const sleepSlug = "kjv";
+/** Translations that ship the dedicated Sleep Audio track today. */
+const sleepSlugs = ["kjv", "cuv"];
 
 export default function RhythmFlow() {
   return (
@@ -59,11 +59,11 @@ export default function RhythmFlow() {
         ))}
       </div>
 
-      {hasSleepAudio(sleepSlug) && (
+      {sleepSlugs.some(hasSleepAudio) && (
         <div className="mt-6 rounded-2xl border border-black/5 bg-brand-soft p-6 shadow-card sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-              Sleep Audio · KJV only
+              Sleep Audio · KJV &amp; 和合本
             </p>
             <p className="mt-2 text-sm text-ink">
               The sleep slot read aloud with soft pacing, long pauses and peaceful
@@ -72,7 +72,7 @@ export default function RhythmFlow() {
             </p>
           </div>
           <Link
-            href={`/versions/${sleepSlug}`}
+            href={`/versions/${sleepSlugs[0]}`}
             className="mt-4 inline-flex shrink-0 items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:mt-0"
           >
             Get the KJV app

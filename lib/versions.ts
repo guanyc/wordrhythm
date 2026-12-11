@@ -2,15 +2,17 @@ export type VersionStatus = "live" | "planned";
 
 /**
  * Audio support, which differs per translation:
- *  - `none`  reading only
- *  - `tts`   text-to-speech Scripture playback
+ *  - `none`  reading only (unused today — every app ships TTS)
+ *  - `tts`   text-to-speech Scripture playback. Android's own engine has no
+ *            `yo` or `ig` voice on most phones, so those two builds fall back
+ *            to the KJV and say so; see `ttsNote`.
  *  - `sleep` TTS plus a dedicated Sleep Audio track (gentle nighttime
  *            reading and background sounds)
  *
  * Distinct from the sleep slot itself, which every app has: devotional content
  * before bed is the product baseline, Sleep Audio is a separate built-in track
- * that so far only the KJV app ships — do not mark another translation `sleep`
- * until its audio has actually been produced and shipped.
+ * that so far the KJV and 和合本 apps ship — do not mark another translation
+ * `sleep` until its audio has actually been produced and shipped.
  *
  * Single source of truth: drives llms.txt, page copy and structured data.
  * Keep it honest — a capability listed here must be shipped in the Play build.
@@ -62,6 +64,12 @@ export interface BibleVersion {
   status: VersionStatus;
   /** Audio capability. Omit when the app is text-only. */
   audio?: AudioSupport;
+  /**
+   * Caveat shown beside `tts` when a device voice is not guaranteed. Only the
+   * Yorùbá and Igbo builds need it: their engines usually ship no `yo`/`ig`
+   * voice, so playback falls back to the KJV and announces that once.
+   */
+  ttsNote?: string;
   /** Set false for Quick/basic readers that do not ship devotional slots. */
   dailySlots?: boolean;
   /** Localised label for the before-bed slot, e.g. "睡前", "Noche", "Nuit". */
@@ -128,7 +136,7 @@ export const versions: BibleVersion[] = [
     summary:
       "The American Standard Version — a precise, scholarly companion for steady daily reading.",
     status: "live",
-    audio: "none",
+    audio: "tts",
     sleepSlotLabel: "Sleep",
     package: "com.gyc.ace.asv",
     playUrl:
@@ -188,7 +196,7 @@ export const versions: BibleVersion[] = [
     summary:
       "和合本圣经 · 中文 —— 清晨、白天、夜晚与睡前四个时段，让经文进入日常的节奏。",
     status: "live",
-    audio: "tts",
+    audio: "sleep",
     sleepSlotLabel: "睡前",
     package: "com.gyc.ace.bible",
     playUrl:
@@ -229,7 +237,7 @@ export const versions: BibleVersion[] = [
     summary:
       "Une Bible Louis Segond gratuite et entièrement hors ligne, pour la méditation, la lecture et la prière au rythme de tes journées.",
     status: "live",
-    audio: "none",
+    audio: "tts",
     sleepSlotLabel: "Nuit",
     package: "com.gyc.ace.lsg",
     playUrl:
@@ -274,6 +282,8 @@ export const versions: BibleVersion[] = [
     // Read-aloud only: the Sleep Audio track has not been produced for Yorùbá,
     // so this app must not inherit the KJV's `sleep` level.
     audio: "tts",
+    ttsNote:
+      "Reads aloud where the device has a Yorùbá voice — otherwise it reads the KJV and says so",
     sleepSlotLabel: "Sleep",
     package: "com.gyc.ace.yoruba",
     playUrl:
@@ -295,6 +305,8 @@ export const versions: BibleVersion[] = [
       "The Open Igbo Contemporary Bible and the King James Version on one screen — four display modes, red letter from the Igbo text's own speaker markers, fully offline.",
     status: "live",
     audio: "tts",
+    ttsNote:
+      "Reads aloud where the device has an Igbo voice — otherwise it reads the KJV and says so",
     sleepSlotLabel: "Sleep",
     package: "com.gyc.ace.igbo",
     playUrl:
@@ -321,7 +333,7 @@ export const versions: BibleVersion[] = [
       "The complete Neno — the Open Kiswahili Contemporary Version — with a Kiswahili interface: four daily slots, devotionals, reading plans, search and audio, all offline.",
     status: "live",
     // The sleep slot and its devotionals are there; the Sleep Audio track is
-    // KJV-only for now, so read-aloud is the whole audio story.
+    // KJV and 和合本 only, so read-aloud is the whole audio story.
     audio: "tts",
     sleepSlotLabel: "Usiku",
     package: "com.gyc.ace.swahili",
@@ -348,8 +360,8 @@ export const versions: BibleVersion[] = [
     summary:
       "The complete Biblica Open Hausa Contemporary Bible — all 66 books offline, with a Hausa interface, four daily slots, devotionals, reading plans and search.",
     status: "live",
-    // Read-aloud only: the dedicated Sleep Audio track is KJV-only, so this app
-    // must not inherit the KJV's `sleep` level.
+    // Read-aloud only: the dedicated Sleep Audio track is KJV and 和合本 only,
+    // so this app must not inherit their `sleep` level.
     audio: "tts",
     sleepSlotLabel: "Bacci",
     package: "com.gyc.ace.hausa",
@@ -424,11 +436,12 @@ export function hasSleepAudio(slug: string): boolean {
  * printing "no audio" everywhere.
  */
 export function audioNote(slug: string): string | null {
-  switch (getVersion(slug)?.audio) {
+  const version = getVersion(slug);
+  switch (version?.audio) {
     case "sleep":
-      return "Sleep Audio (gentle nighttime reading + background sounds)";
+      return "Sleep Audio: gentle nighttime reading with background sounds.";
     case "tts":
-      return "text-to-speech audio";
+      return version.ttsNote ?? "Read aloud with text-to-speech.";
     default:
       return null;
   }

@@ -108,6 +108,13 @@ const byAudio = (level) =>
 
 const list = (items) => items.join(", ");
 
+/** Apps whose TTS needs a device voice for the language (Yorùbá, Igbo). */
+const ttsCaveats = versions.filter((v) => v.ttsCaveat).map((v) => v.name);
+/** Currently empty — every app ships TTS — but the branch keeps the text honest. */
+const textOnly = byAudio("none");
+/** Apps with the dedicated Sleep Audio track: KJV and 和合本 today. */
+const sleepApps = byAudio("sleep");
+
 const appLines = versions.map((v) => {
   const summary = v.summary ?? "offline Bible reading with four daily slots";
   // Non-English summaries already read as a full sentence, so they carry their
@@ -159,13 +166,17 @@ its reference, what the verse says, how to reflect, and a short prayer.
 
 Audio is the feature that differs between apps:
 
-- **Sleep Audio — ${list(byAudio("sleep"))} only.** Gentle nighttime Scripture
+- **Sleep Audio — ${list(sleepApps)} only.** Gentle nighttime Scripture
   reading with soft pacing and quiet pauses, plus peaceful background sounds.
-- **Text-to-speech — ${list(byAudio("tts"))}.** Read-aloud Scripture playback.
-- **No audio — ${list(byAudio("none"))}.** Reading and devotionals only.
-
+- **Text-to-speech — ${list(byAudio("tts"))}.** Read-aloud Scripture playback.${
+  ttsCaveats.length > 0
+    ? ` ${list(ttsCaveats)} can only voice their own text where the device has a
+  voice for that language; when it does not, they read the KJV and say so.`
+    : ""
+}
+${textOnly.length > 0 ? `- **No audio — ${list(textOnly)}.** Reading and devotionals only.\n` : ""}
 Every devotional app has all ${slots.length} slots, including the sleep slot.
-Only ${list(byAudio("sleep"))} ships the dedicated Sleep Audio track.
+Only ${list(sleepApps)} ${sleepApps.length === 1 ? "ships" : "ship"} the dedicated Sleep Audio track.
 
 ## Apps
 
@@ -219,7 +230,7 @@ the link above.
 - Platform: Android only. Fully offline reading. No account required.
 - ${slots.length} daily slots in ${devotionalApps.length} apps: ${slots.map((s) => s.en.toLowerCase()).join(", ")}; ${quickNames} ${quickApps.length === 1 ? "has" : "have"} none.
 - Reading plans and memorization are available in every app; Take a Break is also a standalone app.
-- Audio varies: Sleep Audio (${list(byAudio("sleep"))}), text-to-speech (${list(byAudio("tts"))}), or none (${list(byAudio("none"))}).
+- Audio: every app reads Scripture aloud (text-to-speech); Sleep Audio (${list(byAudio("sleep"))}) is the only dedicated track.
 - Also available as a standalone app: [Take a Break](${HOST}/take-a-break)
 - Why each language has its own app: [the per-language model](${HOST}/about) — devotionals, search rules, review questions and interface are built for the language, not translated into it.
 - KJV archaic-word glossary: ${allWords.length} entries, examples verified against the full KJV text.
