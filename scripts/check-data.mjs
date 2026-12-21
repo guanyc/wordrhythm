@@ -462,11 +462,33 @@ for (const s of kidStories) {
   } else if (!fs.existsSync(path.join(KIDS_THUMBS, `day${day}.webp`))) {
     problems.push(`kids-stories: day ${s.day} thumbnail file is missing`);
   }
-  if (
-    s.cover !==
-    `https://cards.andbible.com/media/v1/kids_stories/en/day${day}/00_cover.webp`
-  ) {
-    problems.push(`kids-stories: day ${s.day} cover URL is "${s.cover}"`);
+  // The dialog's carousel crossfades these 5 plates by startSec, so they must
+  // be in order, start at 0, and all fall before the audio ends.
+  const plates = Array.isArray(s.plates) ? s.plates : [];
+  if (plates.length !== 5) {
+    problems.push(`kids-stories: day ${s.day} has ${plates.length} plates, expected 5`);
+  } else {
+    const names = ["00_cover", "01", "02", "03", "04"];
+    if (plates[0].startSec !== 0) {
+      problems.push(`kids-stories: day ${s.day} first plate starts at ${plates[0].startSec}`);
+    }
+    for (let i = 0; i < plates.length; i++) {
+      const expected =
+        `https://cards.andbible.com/media/v1/kids_stories/en/day${day}/${names[i]}.webp`;
+      if (plates[i].url !== expected) {
+        problems.push(`kids-stories: day ${s.day} plate ${i} URL is "${plates[i].url}"`);
+      }
+      if (i > 0 && !(plates[i].startSec > plates[i - 1].startSec)) {
+        problems.push(
+          `kids-stories: day ${s.day} plate startSec not strictly increasing at ${i}`,
+        );
+      }
+    }
+    if (!(plates[plates.length - 1].startSec < s.durationSec)) {
+      problems.push(
+        `kids-stories: day ${s.day} last plate starts at ${plates[plates.length - 1].startSec}, after duration ${s.durationSec}`,
+      );
+    }
   }
   if (!(s.durationSec >= 60 && s.durationSec <= 600)) {
     problems.push(`kids-stories: day ${s.day} durationSec ${s.durationSec} out of range`);

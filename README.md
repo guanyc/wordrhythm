@@ -108,13 +108,18 @@ python3 scripts/build-kjv.py   # expects /Users/guanyc/StudioProjects/KJV_CUV
 ## Bible Stories for Kids (`/kids-stories`)
 
 The web home of the app's "My First Bible Stories" series: 50 stories in two
-tabs (Old Testament 25 / New Testament 25), each card playing through one
-shared `<audio controls>` player. `/kids-stories#story-N` opens with that story
-selected and its testament tab active.
+tabs (Old Testament 25 / New Testament 25). Tapping a card opens a modal
+`<dialog>` laid out like the app's player: the story's 5 illustration plates
+on top, crossfading as the narration reaches each plate's `startSec` (dots
+jump between plates), and one shared `<audio controls>` element underneath
+with Previous / Next story buttons. `/kids-stories#story-N` opens the dialog on
+story N (paused) and its testament tab active.
 
-- Story list + thumbnails: `data/kids-stories.json` and
+- Story list + thumbnails + plates: `data/kids-stories.json` and
   `public/kids-stories/dayNN.webp`, generated from the app's
   `assets/kids_stories_catalog.json` by `python3 scripts/build-kids-stories.py`.
+  Each row carries its 5 `plates` (`startSec` + URL on the public cards Worker,
+  `https://cards.andbible.com/media/v1/kids_stories/en/dayNN/*.webp`).
   Re-run it when the catalogue changes; `scripts/check-data.mjs` fails the build
   if the data, the thumbnails and the Worker constants drift apart.
 - Audio: the page requests `/listen/audio/kids/dayNN.m4a`. Nothing is in
@@ -143,14 +148,14 @@ app/
   kjv/[book]/page.tsx     # chapter grid
   kjv/[book]/[chapter]/page.tsx  # the chapter itself (1,189 static pages)
 components/               # Header, Footer, Hero, RhythmFlow, VersionCard, Screenshots
-components/KidsStoriesPlayer.tsx  # client library tabs + shared <audio> player
+components/KidsStoriesPlayer.tsx  # client library tabs + story dialog (plate carousel + <audio>)
 lib/versions.ts           # single source of truth for the version grid
 lib/kjv.ts                # KJV book/chapter lookup + app-link URLs
 lib/verse-page.mjs        # one verse page, shared by the build script and the Worker
 worker/index.ts           # verse 302/404 fallback + /listen/audio/kids/* R2 stream
 scripts/kjv-verses.mjs    # writes 31,102 verse pages into out/ after next build
 scripts/build-kids-stories.py  # app catalogue -> data/kids-stories.json + public/kids-stories/
-data/kids-stories.json    # generated: 50 kids stories (title, ref, theme, thumb, audio)
+data/kids-stories.json    # generated: 50 kids stories (title, ref, theme, thumb, plates, audio)
 public/kids-stories/      # generated: 50 story thumbnails (480 px webp)
 public/apps/<slug>/       # icons + screenshots pulled from Google Play
 public/kjv/verse.css     # stylesheet shared by all 31,102 verse pages

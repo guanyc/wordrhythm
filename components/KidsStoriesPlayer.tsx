@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import storiesData from "@/data/kids-stories.json";
 
+interface Plate {
+  startSec: number;
+  url: string;
+}
+
 interface Story {
   day: number;
   slug: string;
@@ -14,7 +19,7 @@ interface Story {
   ageBand: string;
   durationSec: number;
   thumb: string;
-  cover: string;
+  plates: Plate[];
   audio: string;
 }
 
@@ -24,6 +29,14 @@ function formatDuration(totalSec: number): string {
   const minutes = Math.floor(totalSec / 60);
   const seconds = totalSec % 60;
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+function plateIndexFor(plates: Plate[], time: number): number {
+  let index = 0;
+  for (let i = 0; i < plates.length; i++) {
+    if (time >= plates[i].startSec) index = i;
+  }
+  return index;
 }
 
 function PlayIcon() {
@@ -43,78 +56,130 @@ function PauseIcon() {
   );
 }
 
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M5.3 4.2 10 8.9l4.7-4.7 1.1 1.1L11.1 10l4.7 4.7-1.1 1.1L10 11.1l-4.7 4.7-1.1-1.1L8.9 10 4.2 5.3z" />
+    </svg>
+  );
+}
+
 /**
- * The /kids-stories grid + one shared bottom audio bar.
+ * The /kids-stories grid + one shared story dialog.
  *
- * One `<audio controls>` element plays whichever story was tapped, so the page
- * only ever holds one player (and one stream request) instead of 50. Audio is
- * requested on demand from `/listen/audio/kids/dayNN.m4a`, which the Worker
- * streams out of R2 — see worker/index.ts.
+ * Tapping a card opens a modal `<dialog>` laid out like the app's player: the
+ * story's 5 illustration plates on top (crossfading as the narration reaches
+ * each plate's `startSec`, with dots to jump between them) and one shared
+ * `<audio controls>` element underneath. Only one player (and one stream
+ * request) exists for all 50 stories. Audio is requested on demand from
+ * `/listen/audio/kids/dayNN.m4a`, which the Worker streams out of R2 — see
+ * worker/index.ts.
  *
- * `/kids-stories#story-12` selects story 12 on load and the address bar
- * follows each pick, so a single story can be linked or shared.
+ * `/kids-stories#story-12` opens the dialog on story 12 without autoplaying,
+ * and the address bar follows each pick, so a single story can be linked or
+ * shared.
  */
 export default function KidsStoriesPlayer() {
   const [testament, setTestament] = useState<"OT" | "NT">("OT");
   const [active, setActive] = useState<Story | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [plateIndex, setPlateIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
 
-  const showStory = useCallback((story: Story) => {
+  const openStory = useCallback((story: Story, autoplay: boolean) => {
     setTestament(story.testament);
     setActive(story);
+    setPlateIndex(0);
+    setPlaying(false);
     const audio = audioRef.current;
-    if (!audio) return;
-    const absolute = new URL(story.audio, window.location.origin).href;
-    if (audio.src !== absolute) audio.src = story.audio;
+    if (audio) {
+      const absolute = new URL(story.audio, window.location.origin).href;
+      if (audio.src !== absolute) {
+        audio.src = story.audio;
+        audio.currentTime = 0;
+      } else {
+        audio.currentTime = 0;
+      }
+      if (autoplay) {
+        // Called from a tap (or the ended handler of a playing story), so
+        // browsers allow it; a rejection (missing file, blocked autoplay)
+        // leaves the native controls usable and must not go unhandled.
+        void audio.play().catch(() => {});
+      }
+    }
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+    document.documentElement.style.overflow = "hidden";
+    window.history.replaceState(null, "", `#story-${story.day}`);
   }, []);
 
-  // Deep link: #story-N selects that story (and its testament tab) on load.
+  const resetPlayer = useCallback(() => {
+    audioRef.current?.pause();
+    setPlaying(false);
+    setPlateIndex(0);
+    document.documentElement.style.overflow = "";
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+  }, []);
+
+  const closeDialog = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) dialog.close();
+    resetPlayer();
+  }, [resetPlayer]);
+
+  // Deep link: #story-N opens that story (and its testament tab) on load.
   useEffect(() => {
     const applyHash = () => {
       const match = /^#story-(\d{1,2})$/.exec(window.location.hash);
       if (!match) return;
       const story = STORIES.find((s) => s.day === Number(match[1]));
-      if (story) showStory(story);
+      if (story) openStory(story, false);
     };
     applyHash();
     window.addEventListener("hashchange", applyHash);
-    return () => window.removeEventListener("hashchange", applyHash);
-  }, [showStory]);
+    return () => {
+      window.removeEventListener("hashchange", applyHash);
+      document.documentElement.style.overflow = "";
+    };
+  }, [openStory]);
 
-  // Keep the fixed bottom bar from covering the footer while it is on screen.
-  useEffect(() => {
-    document.body.classList.toggle("has-kids-player", Boolean(active));
-    return () => document.body.classList.remove("has-kids-player");
-  }, [active]);
-
-  const playStory = (story: Story) => {
+  const syncPlate = () => {
     const audio = audioRef.current;
-    if (active?.day === story.day && audio && !audio.paused) {
-      audio.pause();
-      return;
-    }
-    showStory(story);
-    window.history.replaceState(null, "", `#story-${story.day}`);
-    if (audio) {
-      // Called from the tap, so browsers count it as a user gesture and allow
-      // playback; a rejection (missing file, blocked autoplay) leaves the
-      // native controls usable and must not surface as an unhandled promise.
-      void audio.play().catch(() => {});
+    if (!audio || !active) return;
+    setPlateIndex(plateIndexFor(active.plates, audio.currentTime));
+  };
+
+  const seekToPlate = (index: number) => {
+    setPlateIndex(index);
+    const audio = audioRef.current;
+    if (!audio || !active) return;
+    try {
+      audio.currentTime = active.plates[index].startSec + 0.01;
+    } catch {
+      // Metadata not ready yet: the plate still switches and the seeked
+      // handler will land on the right plate once the audio loads.
     }
   };
 
-  const playNextInTestament = () => {
+  const stepStory = (delta: number) => {
     if (!active) return;
-    const list = STORIES.filter((s) => s.testament === active.testament);
-    const index = list.findIndex((s) => s.day === active.day);
-    const next = list[index + 1];
-    if (!next) return;
-    showStory(next);
-    window.history.replaceState(null, "", `#story-${next.day}`);
-    const audio = audioRef.current;
-    if (audio) void audio.play().catch(() => {});
+    const index = STORIES.findIndex((s) => s.day === active.day);
+    const next = STORIES[index + delta];
+    if (next) openStory(next, true);
   };
+
+  const activeIndex = active ? STORIES.findIndex((s) => s.day === active.day) : -1;
+  const hasPrev = activeIndex > 0;
+  const hasNext = activeIndex >= 0 && activeIndex < STORIES.length - 1;
+  // The dialog's furniture renders even before any story is picked so the
+  // single <audio> element exists in the DOM on the very first tap (a ref
+  // assigned during that tap's state update would still be null).
+  const story = active ?? STORIES[0];
 
   const visible = STORIES.filter((s) => s.testament === testament);
   const tabs: { key: "OT" | "NT"; label: string; count: number }[] = [
@@ -154,8 +219,8 @@ export default function KidsStoriesPlayer() {
             <li key={story.day} id={`story-${story.day}`} className="scroll-mt-24">
               <button
                 type="button"
-                onClick={() => playStory(story)}
-                aria-label={`${isPlaying ? "Pause" : "Play"} ${story.title}`}
+                onClick={() => openStory(story, true)}
+                aria-label={`Play ${story.title}`}
                 className={`flex h-full w-full flex-col rounded-2xl border bg-surface p-3 text-left shadow-card transition-colors hover:border-brand/40 ${
                   isActive ? "border-brand/60 ring-2 ring-brand/20" : "border-black/5"
                 }`}
@@ -193,42 +258,127 @@ export default function KidsStoriesPlayer() {
         })}
       </ul>
 
-      {/* Always mounted so the ref exists on the first tap; hidden until a story is picked. */}
-      <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-surface/95 backdrop-blur ${
-          active ? "" : "hidden"
-        }`}
+      {/* Always mounted (closed dialogs are display:none) so the audio ref is
+          live on the first tap. */}
+      <dialog
+        ref={dialogRef}
+        onCancel={(event) => {
+          // Escape: route it through closeDialog instead of letting the browser
+          // close natively, so every close path shares the same synchronous
+          // reset (a native close event can arrive late, even after the dialog
+          // has been reopened on another story).
+          event.preventDefault();
+          closeDialog();
+        }}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) closeDialog();
+        }}
+        aria-label={active ? `${story.title} — ${story.scripture}` : "Story player"}
+        className="kids-story-dialog m-auto w-[calc(100vw-1.5rem)] max-w-2xl rounded-2xl border-0 bg-surface p-0 text-ink shadow-xl outline-none"
       >
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
-          <img
-            src={active?.thumb ?? "/kids-stories/day01.webp"}
-            alt=""
-            width={480}
-            height={286}
-            className="hidden h-14 w-24 rounded-lg object-cover sm:block"
-          />
-          <div className="min-w-0 sm:w-60">
-            <p className="truncate text-sm font-semibold">{active?.title ?? ""}</p>
-            <p className="truncate text-xs text-muted">
-              {active
-                ? `${active.scripture} · Story ${active.day} of ${STORIES.length}`
-                : ""}
-            </p>
+        <div className="flex max-h-[calc(100dvh-1.5rem)] flex-col">
+          <div className="flex items-start justify-between gap-3 px-4 pt-3 sm:px-5 sm:pt-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
+                {story.testament === "OT" ? "Old Testament" : "New Testament"}
+              </p>
+              <h2 className="truncate text-base font-semibold leading-snug sm:text-lg">
+                {story.title}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={closeDialog}
+              aria-label="Close player"
+              className="-mr-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+            >
+              <CloseIcon />
+            </button>
           </div>
-          <audio
-            ref={audioRef}
-            controls
-            preload="metadata"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => {
-              setPlaying(false);
-              playNextInTestament();
-            }}
-            className="h-10 w-full min-w-0 sm:flex-1"
-          />
+
+          <div className="mt-3 shrink-0 px-4 sm:px-5">
+            <div className="relative aspect-[480/286] w-full overflow-hidden rounded-xl bg-black/5">
+              {story.plates.map((plate, index) => (
+                <img
+                  key={plate.url}
+                  src={plate.url}
+                  alt={active && index === plateIndex ? `${story.title} illustration ${index + 1}` : ""}
+                  loading="lazy"
+                  decoding="async"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                    index === plateIndex ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 flex justify-center gap-1.5 bg-gradient-to-t from-black/45 to-transparent px-3 pb-2.5 pt-6">
+                {story.plates.map((plate, index) => (
+                  <button
+                    key={plate.url}
+                    type="button"
+                    onClick={() => seekToPlate(index)}
+                    aria-label={`Show illustration ${index + 1}`}
+                    aria-current={index === plateIndex ? "true" : undefined}
+                    className={`h-1.5 rounded-full transition-all ${
+                      index === plateIndex
+                        ? "w-5 bg-white"
+                        : "w-1.5 bg-white/60 hover:bg-white/90"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="min-h-0 overflow-y-auto px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+                {story.scripture}
+              </p>
+              <p className="text-xs text-muted">
+                {story.theme} · {formatDuration(story.durationSec)}
+              </p>
+            </div>
+
+            <audio
+              ref={audioRef}
+              controls
+              preload="metadata"
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              onEnded={() => {
+                setPlaying(false);
+                if (hasNext) stepStory(1);
+              }}
+              onTimeUpdate={syncPlate}
+              onSeeked={syncPlate}
+              onLoadedMetadata={syncPlate}
+              className="mt-3 h-11 w-full"
+            />
+
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => stepStory(-1)}
+                disabled={!hasPrev}
+                className="rounded-full border border-black/10 bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand/40 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-xs text-muted">
+                Story {story.day} of {STORIES.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => stepStory(1)}
+                disabled={!hasNext}
+                className="rounded-full border border-black/10 bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand/40 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      </dialog>
     </>
   );
 }

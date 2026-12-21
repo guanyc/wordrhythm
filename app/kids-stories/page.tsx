@@ -28,7 +28,9 @@ export const metadata: Metadata = {
  * (`data/kids-stories.json` + `public/kids-stories/`, rebuilt with
  * `scripts/build-kids-stories.py`). Audio is not a static asset: the player
  * requests `/listen/audio/kids/dayNN.m4a`, which `worker/index.ts` streams
- * from the private R2 bucket for the 50 story keys only.
+ * from the private R2 bucket for the 50 story keys only. Each story's 5
+ * illustration plates are served by the public cards Worker and crossfade
+ * inside the player dialog as the narration reaches them.
  */
 export default function KidsStoriesPage() {
   const playUrl = attributedPlayUrl(kjv?.playUrl, "kjv", "kids-stories-page");
@@ -48,8 +50,9 @@ export default function KidsStoriesPage() {
           minutes and ends with the verse it comes from.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Tap any story to play it right here in your browser. Nothing to
-          install, no sign-up.
+          Tap any story to open the player: its illustrations change as the
+          story is read, with the audio right underneath. Nothing to install,
+          no sign-up.
         </p>
       </div>
 
@@ -61,9 +64,9 @@ export default function KidsStoriesPage() {
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
           The same {storyCount} stories are built into Word Rhythm: KJV Bible
-          under Listening → Bible Stories for Kids — with full-screen
-          illustrations that change as the story is read, and an offline
-          library for bedtime with no signal.
+          under Listening → Bible Stories for Kids — also with illustrations
+          that change as the story is read, plus an offline library for
+          bedtime with no signal.
         </p>
         {playUrl && (
           <a

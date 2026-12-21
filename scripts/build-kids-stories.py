@@ -11,7 +11,8 @@ lives in the private `kjvena` R2 bucket at `sleep/en_kids/en/dayNN/voice_v4.m4a`
 This script is the one bridge from the app's catalogue to the site:
 
   - `data/kids-stories.json` — the trimmed catalogue the /kids-stories page reads
-    (title, testament, reference, theme, duration, thumb, audio URL).
+    (title, testament, reference, theme, duration, thumb, audio URL, and the
+    5 illustration plates with the second each one appears at).
   - `public/kids-stories/dayNN.webp` — the 50 thumbnails copied verbatim, so the
     story grid stays lightweight (~1 MB total instead of 13 MB of full covers).
 
@@ -36,7 +37,9 @@ OUT_THUMBS = ROOT / "public" / "kids-stories"
 
 # Must match worker/index.ts: AUDIO_KEY_PREFIX + the page's /listen/audio/kids/dayNN.m4a.
 AUDIO_VERSION = 4
-COVER_BASE = "https://cards.andbible.com/media/v1/kids_stories/en"
+# Public cards Worker: the 5 full-size illustration plates per story (shared with
+# the Android app, immutable and cached at the edge).
+MEDIA_BASE = "https://cards.andbible.com/media/v1"
 
 EXPECTED_COUNT = 50
 EXPECTED_PER_TESTAMENT = 25
@@ -86,6 +89,14 @@ def main() -> int:
             print(f"missing thumbnail {thumb_src}", file=sys.stderr)
             return 1
         shutil.copyfile(thumb_src, OUT_THUMBS / f"{day_dir}.webp")
+        shots = sorted(story["shots"], key=lambda s: float(s["start_s"]))
+        plates = [
+            {
+                "startSec": round(float(shot["start_s"]), 2),
+                "url": f"{MEDIA_BASE}/{shot['path']}",
+            }
+            for shot in shots
+        ]
         rows.append(
             {
                 "day": day,
@@ -98,7 +109,7 @@ def main() -> int:
                 "ageBand": story["age_band"],
                 "durationSec": round(story["duration_s"]),
                 "thumb": f"/kids-stories/{day_dir}.webp",
-                "cover": f"{COVER_BASE}/{day_dir}/00_cover.webp",
+                "plates": plates,
                 "audio": f"/listen/audio/kids/{day_dir}.m4a",
             }
         )

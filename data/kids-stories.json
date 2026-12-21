@@ -15,7 +15,28 @@
       "ageBand": "4-7",
       "durationSec": 295,
       "thumb": "/kids-stories/day01.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day01/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/00_cover.webp"
+        },
+        {
+          "startSec": 21.72,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/01.webp"
+        },
+        {
+          "startSec": 50.74,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/02.webp"
+        },
+        {
+          "startSec": 90.02,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/03.webp"
+        },
+        {
+          "startSec": 138.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day01.m4a"
     },
     {
@@ -29,7 +50,28 @@
       "ageBand": "4-7",
       "durationSec": 290,
       "thumb": "/kids-stories/day02.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day02/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day02/00_cover.webp"
+        },
+        {
+          "startSec": 54.42,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day02/01.webp"
+        },
+        {
+          "startSec": 98.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day02/02.webp"
+        },
+        {
+          "startSec": 191.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day02/03.webp"
+        },
+        {
+          "startSec": 222.48,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day02/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day02.m4a"
     },
     {
@@ -43,7 +85,28 @@
       "ageBand": "4-7",
       "durationSec": 286,
       "thumb": "/kids-stories/day03.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day03/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day03/00_cover.webp"
+        },
+        {
+          "startSec": 55.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day03/01.webp"
+        },
+        {
+          "startSec": 111.32,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day03/02.webp"
+        },
+        {
+          "startSec": 144.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day03/03.webp"
+        },
+        {
+          "startSec": 152.74,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day03/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day03.m4a"
     },
     {
@@ -57,7 +120,28 @@
       "ageBand": "4-7",
       "durationSec": 296,
       "thumb": "/kids-stories/day04.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day04/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day04/00_cover.webp"
+        },
+        {
+          "startSec": 79.62,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day04/01.webp"
+        },
+        {
+          "startSec": 126.04,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day04/02.webp"
+        },
+        {
+          "startSec": 139.12,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day04/03.webp"
+        },
+        {
+          "startSec": 155.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day04/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day04.m4a"
     },
     {
@@ -71,7 +155,28 @@
       "ageBand": "8-12",
       "durationSec": 294,
       "thumb": "/kids-stories/day05.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day05/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day05/00_cover.webp"
+        },
+        {
+          "startSec": 59.68,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day05/01.webp"
+        },
+        {
+          "startSec": 78.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day05/02.webp"
+        },
+        {
+          "startSec": 125.02,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day05/03.webp"
+        },
+        {
+          "startSec": 143.52,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day05/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day05.m4a"
     },
     {
@@ -85,7 +190,28 @@
       "ageBand": "4-7",
       "durationSec": 276,
       "thumb": "/kids-stories/day06.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day06/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day06/00_cover.webp"
+        },
+        {
+          "startSec": 37.79,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day06/01.webp"
+        },
+        {
+          "startSec": 60.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day06/02.webp"
+        },
+        {
+          "startSec": 68.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day06/03.webp"
+        },
+        {
+          "startSec": 118.52,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day06/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day06.m4a"
     },
     {
@@ -99,7 +225,28 @@
       "ageBand": "4-7",
       "durationSec": 259,
       "thumb": "/kids-stories/day07.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day07/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day07/00_cover.webp"
+        },
+        {
+          "startSec": 39.12,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day07/01.webp"
+        },
+        {
+          "startSec": 86.6,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day07/02.webp"
+        },
+        {
+          "startSec": 98.92,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day07/03.webp"
+        },
+        {
+          "startSec": 120.34,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day07/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day07.m4a"
     },
     {
@@ -113,7 +260,28 @@
       "ageBand": "8-12",
       "durationSec": 266,
       "thumb": "/kids-stories/day08.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day08/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day08/00_cover.webp"
+        },
+        {
+          "startSec": 19.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day08/01.webp"
+        },
+        {
+          "startSec": 125.54,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day08/02.webp"
+        },
+        {
+          "startSec": 145.58,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day08/03.webp"
+        },
+        {
+          "startSec": 161.86,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day08/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day08.m4a"
     },
     {
@@ -127,7 +295,28 @@
       "ageBand": "8-12",
       "durationSec": 272,
       "thumb": "/kids-stories/day09.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day09/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day09/00_cover.webp"
+        },
+        {
+          "startSec": 45.03,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day09/01.webp"
+        },
+        {
+          "startSec": 105.69,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day09/02.webp"
+        },
+        {
+          "startSec": 114.15,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day09/03.webp"
+        },
+        {
+          "startSec": 140.25,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day09/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day09.m4a"
     },
     {
@@ -141,7 +330,28 @@
       "ageBand": "4-7",
       "durationSec": 257,
       "thumb": "/kids-stories/day10.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day10/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day10/00_cover.webp"
+        },
+        {
+          "startSec": 57.52,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day10/01.webp"
+        },
+        {
+          "startSec": 72.9,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day10/02.webp"
+        },
+        {
+          "startSec": 99.68,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day10/03.webp"
+        },
+        {
+          "startSec": 145.7,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day10/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day10.m4a"
     },
     {
@@ -155,7 +365,28 @@
       "ageBand": "8-12",
       "durationSec": 300,
       "thumb": "/kids-stories/day11.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day11/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day11/00_cover.webp"
+        },
+        {
+          "startSec": 33.65,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day11/01.webp"
+        },
+        {
+          "startSec": 52.73,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day11/02.webp"
+        },
+        {
+          "startSec": 87.51,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day11/03.webp"
+        },
+        {
+          "startSec": 121.41,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day11/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day11.m4a"
     },
     {
@@ -169,7 +400,28 @@
       "ageBand": "4-7",
       "durationSec": 264,
       "thumb": "/kids-stories/day12.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day12/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day12/00_cover.webp"
+        },
+        {
+          "startSec": 75.62,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day12/01.webp"
+        },
+        {
+          "startSec": 87.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day12/02.webp"
+        },
+        {
+          "startSec": 109.86,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day12/03.webp"
+        },
+        {
+          "startSec": 142.82,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day12/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day12.m4a"
     },
     {
@@ -183,7 +435,28 @@
       "ageBand": "4-7",
       "durationSec": 254,
       "thumb": "/kids-stories/day13.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day13/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day13/00_cover.webp"
+        },
+        {
+          "startSec": 42.92,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day13/01.webp"
+        },
+        {
+          "startSec": 69.96,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day13/02.webp"
+        },
+        {
+          "startSec": 88.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day13/03.webp"
+        },
+        {
+          "startSec": 144.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day13/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day13.m4a"
     },
     {
@@ -197,7 +470,28 @@
       "ageBand": "8-12",
       "durationSec": 303,
       "thumb": "/kids-stories/day14.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day14/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day14/00_cover.webp"
+        },
+        {
+          "startSec": 26.04,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day14/01.webp"
+        },
+        {
+          "startSec": 132.24,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day14/02.webp"
+        },
+        {
+          "startSec": 141.05,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day14/03.webp"
+        },
+        {
+          "startSec": 151.83,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day14/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day14.m4a"
     },
     {
@@ -211,7 +505,28 @@
       "ageBand": "4-7",
       "durationSec": 260,
       "thumb": "/kids-stories/day15.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day15/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day15/00_cover.webp"
+        },
+        {
+          "startSec": 27.1,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day15/01.webp"
+        },
+        {
+          "startSec": 71.54,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day15/02.webp"
+        },
+        {
+          "startSec": 87.76,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day15/03.webp"
+        },
+        {
+          "startSec": 121.96,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day15/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day15.m4a"
     },
     {
@@ -225,7 +540,28 @@
       "ageBand": "4-7",
       "durationSec": 270,
       "thumb": "/kids-stories/day16.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day16/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day16/00_cover.webp"
+        },
+        {
+          "startSec": 46.7,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day16/01.webp"
+        },
+        {
+          "startSec": 103.72,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day16/02.webp"
+        },
+        {
+          "startSec": 116.7,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day16/03.webp"
+        },
+        {
+          "startSec": 156.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day16/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day16.m4a"
     },
     {
@@ -239,7 +575,28 @@
       "ageBand": "4-7",
       "durationSec": 289,
       "thumb": "/kids-stories/day17.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day17/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day17/00_cover.webp"
+        },
+        {
+          "startSec": 16.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day17/01.webp"
+        },
+        {
+          "startSec": 44.07,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day17/02.webp"
+        },
+        {
+          "startSec": 132.75,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day17/03.webp"
+        },
+        {
+          "startSec": 170.89,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day17/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day17.m4a"
     },
     {
@@ -253,7 +610,28 @@
       "ageBand": "8-12",
       "durationSec": 275,
       "thumb": "/kids-stories/day18.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day18/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day18/00_cover.webp"
+        },
+        {
+          "startSec": 57.25,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day18/01.webp"
+        },
+        {
+          "startSec": 136.85,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day18/02.webp"
+        },
+        {
+          "startSec": 158.29,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day18/03.webp"
+        },
+        {
+          "startSec": 269.43,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day18/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day18.m4a"
     },
     {
@@ -267,7 +645,28 @@
       "ageBand": "8-12",
       "durationSec": 281,
       "thumb": "/kids-stories/day19.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day19/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day19/00_cover.webp"
+        },
+        {
+          "startSec": 34.98,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day19/01.webp"
+        },
+        {
+          "startSec": 64.46,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day19/02.webp"
+        },
+        {
+          "startSec": 91.08,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day19/03.webp"
+        },
+        {
+          "startSec": 167.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day19/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day19.m4a"
     },
     {
@@ -281,7 +680,28 @@
       "ageBand": "4-7",
       "durationSec": 292,
       "thumb": "/kids-stories/day20.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day20/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day20/00_cover.webp"
+        },
+        {
+          "startSec": 17.42,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day20/01.webp"
+        },
+        {
+          "startSec": 53.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day20/02.webp"
+        },
+        {
+          "startSec": 75.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day20/03.webp"
+        },
+        {
+          "startSec": 92.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day20/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day20.m4a"
     },
     {
@@ -295,7 +715,28 @@
       "ageBand": "4-7",
       "durationSec": 284,
       "thumb": "/kids-stories/day21.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day21/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day21/00_cover.webp"
+        },
+        {
+          "startSec": 35.58,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day21/01.webp"
+        },
+        {
+          "startSec": 51.25,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day21/02.webp"
+        },
+        {
+          "startSec": 136.03,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day21/03.webp"
+        },
+        {
+          "startSec": 179.35,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day21/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day21.m4a"
     },
     {
@@ -309,7 +750,28 @@
       "ageBand": "8-12",
       "durationSec": 277,
       "thumb": "/kids-stories/day22.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day22/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day22/00_cover.webp"
+        },
+        {
+          "startSec": 31.92,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day22/01.webp"
+        },
+        {
+          "startSec": 95.84,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day22/02.webp"
+        },
+        {
+          "startSec": 131.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day22/03.webp"
+        },
+        {
+          "startSec": 153.69,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day22/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day22.m4a"
     },
     {
@@ -323,7 +785,28 @@
       "ageBand": "4-7",
       "durationSec": 284,
       "thumb": "/kids-stories/day23.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day23/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day23/00_cover.webp"
+        },
+        {
+          "startSec": 37.27,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day23/01.webp"
+        },
+        {
+          "startSec": 57.19,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day23/02.webp"
+        },
+        {
+          "startSec": 130.65,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day23/03.webp"
+        },
+        {
+          "startSec": 161.27,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day23/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day23.m4a"
     },
     {
@@ -337,7 +820,28 @@
       "ageBand": "4-7",
       "durationSec": 271,
       "thumb": "/kids-stories/day24.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day24/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day24/00_cover.webp"
+        },
+        {
+          "startSec": 67.74,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day24/01.webp"
+        },
+        {
+          "startSec": 93.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day24/02.webp"
+        },
+        {
+          "startSec": 124.36,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day24/03.webp"
+        },
+        {
+          "startSec": 135.68,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day24/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day24.m4a"
     },
     {
@@ -351,7 +855,28 @@
       "ageBand": "4-7",
       "durationSec": 267,
       "thumb": "/kids-stories/day25.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day25/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day25/00_cover.webp"
+        },
+        {
+          "startSec": 28.2,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day25/01.webp"
+        },
+        {
+          "startSec": 45.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day25/02.webp"
+        },
+        {
+          "startSec": 66.58,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day25/03.webp"
+        },
+        {
+          "startSec": 109.5,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day25/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day25.m4a"
     },
     {
@@ -365,7 +890,28 @@
       "ageBand": "4-7",
       "durationSec": 275,
       "thumb": "/kids-stories/day26.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day26/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day26/00_cover.webp"
+        },
+        {
+          "startSec": 24.48,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day26/01.webp"
+        },
+        {
+          "startSec": 58.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day26/02.webp"
+        },
+        {
+          "startSec": 63.4,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day26/03.webp"
+        },
+        {
+          "startSec": 105.62,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day26/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day26.m4a"
     },
     {
@@ -379,7 +925,28 @@
       "ageBand": "4-7",
       "durationSec": 282,
       "thumb": "/kids-stories/day27.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day27/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day27/00_cover.webp"
+        },
+        {
+          "startSec": 28.24,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day27/01.webp"
+        },
+        {
+          "startSec": 66.5,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day27/02.webp"
+        },
+        {
+          "startSec": 91.9,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day27/03.webp"
+        },
+        {
+          "startSec": 101.28,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day27/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day27.m4a"
     },
     {
@@ -393,7 +960,28 @@
       "ageBand": "4-7",
       "durationSec": 286,
       "thumb": "/kids-stories/day28.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day28/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day28/00_cover.webp"
+        },
+        {
+          "startSec": 45.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day28/01.webp"
+        },
+        {
+          "startSec": 78.24,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day28/02.webp"
+        },
+        {
+          "startSec": 92.84,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day28/03.webp"
+        },
+        {
+          "startSec": 147.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day28/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day28.m4a"
     },
     {
@@ -407,7 +995,28 @@
       "ageBand": "4-7",
       "durationSec": 284,
       "thumb": "/kids-stories/day29.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day29/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day29/00_cover.webp"
+        },
+        {
+          "startSec": 38.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day29/01.webp"
+        },
+        {
+          "startSec": 60.44,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day29/02.webp"
+        },
+        {
+          "startSec": 132.78,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day29/03.webp"
+        },
+        {
+          "startSec": 156.76,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day29/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day29.m4a"
     },
     {
@@ -421,7 +1030,28 @@
       "ageBand": "8-12",
       "durationSec": 268,
       "thumb": "/kids-stories/day30.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day30/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day30/00_cover.webp"
+        },
+        {
+          "startSec": 73.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day30/01.webp"
+        },
+        {
+          "startSec": 77.28,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day30/02.webp"
+        },
+        {
+          "startSec": 115.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day30/03.webp"
+        },
+        {
+          "startSec": 131.84,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day30/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day30.m4a"
     },
     {
@@ -435,7 +1065,28 @@
       "ageBand": "4-7",
       "durationSec": 277,
       "thumb": "/kids-stories/day31.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day31/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day31/00_cover.webp"
+        },
+        {
+          "startSec": 17.07,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day31/01.webp"
+        },
+        {
+          "startSec": 57.69,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day31/02.webp"
+        },
+        {
+          "startSec": 101.03,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day31/03.webp"
+        },
+        {
+          "startSec": 113.73,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day31/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day31.m4a"
     },
     {
@@ -449,7 +1100,28 @@
       "ageBand": "4-7",
       "durationSec": 284,
       "thumb": "/kids-stories/day32.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day32/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day32/00_cover.webp"
+        },
+        {
+          "startSec": 35.66,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day32/01.webp"
+        },
+        {
+          "startSec": 79.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day32/02.webp"
+        },
+        {
+          "startSec": 108.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day32/03.webp"
+        },
+        {
+          "startSec": 140.16,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day32/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day32.m4a"
     },
     {
@@ -463,7 +1135,28 @@
       "ageBand": "4-7",
       "durationSec": 282,
       "thumb": "/kids-stories/day33.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day33/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day33/00_cover.webp"
+        },
+        {
+          "startSec": 53.78,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day33/01.webp"
+        },
+        {
+          "startSec": 81.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day33/02.webp"
+        },
+        {
+          "startSec": 104.36,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day33/03.webp"
+        },
+        {
+          "startSec": 146.82,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day33/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day33.m4a"
     },
     {
@@ -477,7 +1170,28 @@
       "ageBand": "4-7",
       "durationSec": 274,
       "thumb": "/kids-stories/day34.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day34/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day34/00_cover.webp"
+        },
+        {
+          "startSec": 52.64,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day34/01.webp"
+        },
+        {
+          "startSec": 68.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day34/02.webp"
+        },
+        {
+          "startSec": 110.92,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day34/03.webp"
+        },
+        {
+          "startSec": 124.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day34/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day34.m4a"
     },
     {
@@ -491,7 +1205,28 @@
       "ageBand": "4-7",
       "durationSec": 287,
       "thumb": "/kids-stories/day35.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day35/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day35/00_cover.webp"
+        },
+        {
+          "startSec": 19.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day35/01.webp"
+        },
+        {
+          "startSec": 79.04,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day35/02.webp"
+        },
+        {
+          "startSec": 104.68,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day35/03.webp"
+        },
+        {
+          "startSec": 140.12,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day35/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day35.m4a"
     },
     {
@@ -505,7 +1240,28 @@
       "ageBand": "8-12",
       "durationSec": 282,
       "thumb": "/kids-stories/day36.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day36/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day36/00_cover.webp"
+        },
+        {
+          "startSec": 49.2,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day36/01.webp"
+        },
+        {
+          "startSec": 83.88,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day36/02.webp"
+        },
+        {
+          "startSec": 108.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day36/03.webp"
+        },
+        {
+          "startSec": 131.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day36/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day36.m4a"
     },
     {
@@ -519,7 +1275,28 @@
       "ageBand": "8-12",
       "durationSec": 260,
       "thumb": "/kids-stories/day37.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day37/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day37/00_cover.webp"
+        },
+        {
+          "startSec": 28.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day37/01.webp"
+        },
+        {
+          "startSec": 53.12,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day37/02.webp"
+        },
+        {
+          "startSec": 87.5,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day37/03.webp"
+        },
+        {
+          "startSec": 92.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day37/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day37.m4a"
     },
     {
@@ -533,7 +1310,28 @@
       "ageBand": "4-7",
       "durationSec": 277,
       "thumb": "/kids-stories/day38.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day38/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day38/00_cover.webp"
+        },
+        {
+          "startSec": 35.58,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day38/01.webp"
+        },
+        {
+          "startSec": 65.16,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day38/02.webp"
+        },
+        {
+          "startSec": 161.84,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day38/03.webp"
+        },
+        {
+          "startSec": 166.02,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day38/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day38.m4a"
     },
     {
@@ -547,7 +1345,28 @@
       "ageBand": "8-12",
       "durationSec": 296,
       "thumb": "/kids-stories/day39.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day39/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day39/00_cover.webp"
+        },
+        {
+          "startSec": 34.86,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day39/01.webp"
+        },
+        {
+          "startSec": 58.6,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day39/02.webp"
+        },
+        {
+          "startSec": 104.68,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day39/03.webp"
+        },
+        {
+          "startSec": 154.9,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day39/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day39.m4a"
     },
     {
@@ -561,7 +1380,28 @@
       "ageBand": "4-7",
       "durationSec": 266,
       "thumb": "/kids-stories/day40.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day40/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day40/00_cover.webp"
+        },
+        {
+          "startSec": 49.72,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day40/01.webp"
+        },
+        {
+          "startSec": 62.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day40/02.webp"
+        },
+        {
+          "startSec": 82.84,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day40/03.webp"
+        },
+        {
+          "startSec": 108.94,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day40/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day40.m4a"
     },
     {
@@ -575,7 +1415,28 @@
       "ageBand": "8-12",
       "durationSec": 274,
       "thumb": "/kids-stories/day41.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day41/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day41/00_cover.webp"
+        },
+        {
+          "startSec": 35.48,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day41/01.webp"
+        },
+        {
+          "startSec": 76.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day41/02.webp"
+        },
+        {
+          "startSec": 132.72,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day41/03.webp"
+        },
+        {
+          "startSec": 161.08,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day41/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day41.m4a"
     },
     {
@@ -589,7 +1450,28 @@
       "ageBand": "8-12",
       "durationSec": 277,
       "thumb": "/kids-stories/day42.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day42/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day42/00_cover.webp"
+        },
+        {
+          "startSec": 18.28,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day42/01.webp"
+        },
+        {
+          "startSec": 64.98,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day42/02.webp"
+        },
+        {
+          "startSec": 110.96,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day42/03.webp"
+        },
+        {
+          "startSec": 126.86,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day42/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day42.m4a"
     },
     {
@@ -603,7 +1485,28 @@
       "ageBand": "4-7",
       "durationSec": 277,
       "thumb": "/kids-stories/day43.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day43/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day43/00_cover.webp"
+        },
+        {
+          "startSec": 50.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day43/01.webp"
+        },
+        {
+          "startSec": 71.74,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day43/02.webp"
+        },
+        {
+          "startSec": 83.8,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day43/03.webp"
+        },
+        {
+          "startSec": 125.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day43/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day43.m4a"
     },
     {
@@ -617,7 +1520,28 @@
       "ageBand": "4-7",
       "durationSec": 263,
       "thumb": "/kids-stories/day44.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day44/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day44/00_cover.webp"
+        },
+        {
+          "startSec": 52.94,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day44/01.webp"
+        },
+        {
+          "startSec": 74.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day44/02.webp"
+        },
+        {
+          "startSec": 87.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day44/03.webp"
+        },
+        {
+          "startSec": 116.97,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day44/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day44.m4a"
     },
     {
@@ -631,7 +1555,28 @@
       "ageBand": "4-7",
       "durationSec": 277,
       "thumb": "/kids-stories/day45.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day45/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day45/00_cover.webp"
+        },
+        {
+          "startSec": 20.62,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day45/01.webp"
+        },
+        {
+          "startSec": 41.4,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day45/02.webp"
+        },
+        {
+          "startSec": 88.88,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day45/03.webp"
+        },
+        {
+          "startSec": 187.26,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day45/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day45.m4a"
     },
     {
@@ -645,7 +1590,28 @@
       "ageBand": "4-7",
       "durationSec": 288,
       "thumb": "/kids-stories/day46.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day46/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day46/00_cover.webp"
+        },
+        {
+          "startSec": 48.88,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day46/01.webp"
+        },
+        {
+          "startSec": 68.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day46/02.webp"
+        },
+        {
+          "startSec": 75.66,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day46/03.webp"
+        },
+        {
+          "startSec": 132.08,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day46/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day46.m4a"
     },
     {
@@ -659,7 +1625,28 @@
       "ageBand": "8-12",
       "durationSec": 273,
       "thumb": "/kids-stories/day47.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day47/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day47/00_cover.webp"
+        },
+        {
+          "startSec": 26.38,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day47/01.webp"
+        },
+        {
+          "startSec": 47.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day47/02.webp"
+        },
+        {
+          "startSec": 119.22,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day47/03.webp"
+        },
+        {
+          "startSec": 137.7,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day47/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day47.m4a"
     },
     {
@@ -673,7 +1660,28 @@
       "ageBand": "4-7",
       "durationSec": 293,
       "thumb": "/kids-stories/day48.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day48/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day48/00_cover.webp"
+        },
+        {
+          "startSec": 42.18,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day48/01.webp"
+        },
+        {
+          "startSec": 53.82,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day48/02.webp"
+        },
+        {
+          "startSec": 86.88,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day48/03.webp"
+        },
+        {
+          "startSec": 157.06,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day48/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day48.m4a"
     },
     {
@@ -687,7 +1695,28 @@
       "ageBand": "4-7",
       "durationSec": 258,
       "thumb": "/kids-stories/day49.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day49/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day49/00_cover.webp"
+        },
+        {
+          "startSec": 21.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day49/01.webp"
+        },
+        {
+          "startSec": 62.64,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day49/02.webp"
+        },
+        {
+          "startSec": 107.92,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day49/03.webp"
+        },
+        {
+          "startSec": 140.32,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day49/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day49.m4a"
     },
     {
@@ -701,7 +1730,28 @@
       "ageBand": "8-12",
       "durationSec": 281,
       "thumb": "/kids-stories/day50.webp",
-      "cover": "https://cards.andbible.com/media/v1/kids_stories/en/day50/00_cover.webp",
+      "plates": [
+        {
+          "startSec": 0.0,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day50/00_cover.webp"
+        },
+        {
+          "startSec": 34.6,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day50/01.webp"
+        },
+        {
+          "startSec": 46.88,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day50/02.webp"
+        },
+        {
+          "startSec": 72.3,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day50/03.webp"
+        },
+        {
+          "startSec": 136.96,
+          "url": "https://cards.andbible.com/media/v1/kids_stories/en/day50/04.webp"
+        }
+      ],
       "audio": "/listen/audio/kids/day50.m4a"
     }
   ]
