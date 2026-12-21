@@ -133,6 +133,26 @@ story N (paused) and its testament tab active.
   Policy: same-origin`, so another site embedding the audio gets nothing.
   Direct opens (no `Referer` / `Sec-Fetch-Site`) are still allowed.
 
+## Sleep Audio (`/sleep`)
+
+Tonight's episode of the app's 365-night "Top365" Sleep Audio series: a single
+verse read slowly with long pauses and soft background sound. The page works
+out today's day-of-year the same way the app does (`((dayOfYear - 1) % 365) + 1`,
+in the browser so the static export never bakes in the build date), shows that
+episode's reference, KJV text and length, and plays it with a native `<audio>`
+control. A link to [Bible Stories for Kids](#bible-stories-for-kids-kids-stories)
+sits right underneath the player.
+
+- Episode list: `data/sleep-audio.json`, generated from the app's
+  `assets/sleep_top365_scripts.json` (`sleep_top365_us_dayN_v1` entries) with the
+  verse text joined from `public/kjv-data/`, by
+  `python3 scripts/build-sleep-audio.py`. `scripts/check-data.mjs` fails the
+  build if the data and the Worker constants drift apart.
+- Audio: the page requests `/listen/audio/sleep/dayNNN.m4a`. `worker/index.ts`
+  streams `sleep/top365/developed/dayN/voice_v1.m4a` from the private `kjvena`
+  R2 bucket, with the same Range/206 and same-origin rules as the kids stories;
+  only days 1–365 are reachable.
+
 ## Project structure
 
 ```
@@ -141,6 +161,7 @@ app/
   globals.css             # palette (CSS vars) + rhythm equalizer animation
   page.tsx                # home: hero + rhythm flow + version grid + screenshot strip
   kids-stories/page.tsx   # Bible Stories for Kids: 50-story library + audio player
+  sleep/page.tsx          # Sleep Audio: tonight's episode + link to Kids Stories
   versions/page.tsx       # all translations
   versions/[slug]/page.tsx# per-version detail: icon, Play link, screenshots
   take-a-break/page.tsx
@@ -149,13 +170,16 @@ app/
   kjv/[book]/[chapter]/page.tsx  # the chapter itself (1,189 static pages)
 components/               # Header, Footer, Hero, RhythmFlow, VersionCard, Screenshots
 components/KidsStoriesPlayer.tsx  # client library tabs + story dialog (plate carousel + <audio>)
+components/SleepPlayer.tsx        # client tonight's Sleep Audio episode + <audio>
 lib/versions.ts           # single source of truth for the version grid
 lib/kjv.ts                # KJV book/chapter lookup + app-link URLs
 lib/verse-page.mjs        # one verse page, shared by the build script and the Worker
-worker/index.ts           # verse 302/404 fallback + /listen/audio/kids/* R2 stream
+worker/index.ts           # verse 302/404 fallback + /listen/audio/{kids,sleep}/* R2 streams
 scripts/kjv-verses.mjs    # writes 31,102 verse pages into out/ after next build
 scripts/build-kids-stories.py  # app catalogue -> data/kids-stories.json + public/kids-stories/
+scripts/build-sleep-audio.py   # app sleep scripts + KJV text -> data/sleep-audio.json
 data/kids-stories.json    # generated: 50 kids stories (title, ref, theme, thumb, plates, audio)
+data/sleep-audio.json     # generated: 365 Sleep Audio nights (day, reference, verse, duration, audio)
 public/kids-stories/      # generated: 50 story thumbnails (480 px webp)
 public/apps/<slug>/       # icons + screenshots pulled from Google Play
 public/kjv/verse.css     # stylesheet shared by all 31,102 verse pages

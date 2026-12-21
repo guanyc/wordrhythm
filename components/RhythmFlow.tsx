@@ -71,12 +71,20 @@ export default function RhythmFlow() {
               Scripture, not a screen.
             </p>
           </div>
-          <Link
-            href={`/versions/${sleepSlugs[0]}`}
-            className="mt-4 inline-flex shrink-0 items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:mt-0"
-          >
-            Get the KJV app
-          </Link>
+          <div className="mt-4 flex shrink-0 flex-col items-start gap-2 sm:mt-0 sm:items-stretch">
+            <Link
+              href="/sleep"
+              className="inline-flex items-center justify-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            >
+              Listen tonight&apos;s episode
+            </Link>
+            <Link
+              href={`/versions/${sleepSlugs[0]}`}
+              className="text-sm font-semibold text-brand hover:underline"
+            >
+              Get the KJV app
+            </Link>
+          </div>
         </div>
       )}
     </section>

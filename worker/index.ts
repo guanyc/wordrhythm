@@ -11,12 +11,17 @@
  * Keeping the page itself in lib/verse-page.mjs is what stops the pre-rendered
  * files and this fallback from disagreeing about how the same URL looks.
  *
- * `/listen/audio/kids/dayNN.m4a` streams `sleep/en_kids/en/dayNN/voice_v4.m4a`
- * out of the private `kjvena` R2 bucket. The bucket holds every paid audio
- * family, so this route only ever reads the 50 children's story keys — the
- * day is validated as 1..50 and the key is built from that number, never from
- * the request path. Same-origin only: a page on another site embedding the
- * file sends `Sec-Fetch-Site: cross-site` (or its own Referer) and is refused.
+ * Two audio routes read the private `kjvena` R2 bucket:
+ *  - `/listen/audio/kids/dayNN.m4a` → `sleep/en_kids/en/dayNN/voice_v4.m4a`
+ *    (the 50 children's stories on /kids-stories)
+ *  - `/listen/audio/sleep/dayNNN.m4a` → `sleep/top365/developed/dayN/voice_v1.m4a`
+ *    (the 365-night Sleep Audio series on /sleep)
+ *
+ * The bucket holds every paid audio family, so each route only ever reads its
+ * own keys — the day is validated against the series length and the key is
+ * built from that number, never from the request path. Same-origin only: a page
+ * on another site embedding the file sends `Sec-Fetch-Site: cross-site` (or its
+ * own Referer) and is refused.
  */
 
 import { versePage } from "../lib/verse-page.mjs";
@@ -117,6 +122,15 @@ const KIDS_STORIES_AUDIO_PATH = /^\/listen\/audio\/kids\/day(\d{2})\.m4a$/;
 // suffix: the catalogue says sleep_en_kids_day001_v4, the object lives in v4/.
 const KIDS_STORIES_AUDIO_VERSION = 4;
 
+// --- Sleep Audio (/sleep) -----------------------------------------------------
+
+const SLEEP_AUDIO_EPISODE_COUNT = 365;
+const SLEEP_AUDIO_PATH = /^\/listen\/audio\/sleep\/day(\d{3})\.m4a$/;
+// Must match scripts/build-sleep-audio.py (VOICE_VERSION) and the app's Top365
+// classic voice: the catalogue says sleep_top365_us_dayN_v1, the object lives in
+// voice_v1.m4a (day number unpadded, US series → "developed" variant).
+const SLEEP_AUDIO_VOICE_VERSION = 1;
+
 /**
  * True when the request comes from another site embedding the file as media
  * (audio hotlinking). Browsers send `Sec-Fetch-Site: cross-site`; older ones
@@ -168,32 +182,46 @@ function parseByteRange(
   return { start, end };
 }
 
-async function handleKidsStoryAudio(
-  request: Request,
-  env: Env,
-  url: URL,
-  day: number,
-): Promise<Response> {
-  if (request.method !== "GET" && request.method !== "HEAD") {
+function audioGuardError(status: 404 | 405 | 403): Response {
+  if (status === 405) {
     return new Response("Method not allowed", {
       status: 405,
       headers: { allow: "GET, HEAD", "cache-control": "no-store" },
     });
   }
-  if (day < 1 || day > KIDS_STORY_COUNT) {
-    return new Response("Not found", {
-      status: 404,
-      headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
-    });
-  }
-  if (isCrossSiteMediaRequest(request, url)) {
+  if (status === 403) {
     return new Response("This audio can only be played on wordrhythm.app", {
       status: 403,
       headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
     });
   }
+  return new Response("Not found", {
+    status: 404,
+    headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+  });
+}
 
-  const key = `sleep/en_kids/en/day${String(day).padStart(2, "0")}/voice_v${KIDS_STORIES_AUDIO_VERSION}.m4a`;
+/** Rejects the request if its method, day range or origin is not allowed. */
+function checkAudioRequest(
+  request: Request,
+  url: URL,
+  day: number,
+  episodeCount: number,
+): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return audioGuardError(405);
+  }
+  if (day < 1 || day > episodeCount) return audioGuardError(404);
+  if (isCrossSiteMediaRequest(request, url)) return audioGuardError(403);
+  return null;
+}
+
+/** Streams one R2 object as audio/mp4 with HEAD, full and single-range support. */
+async function streamAudioObject(
+  request: Request,
+  env: Env,
+  key: string,
+): Promise<Response> {
   const head = await env.AUDIO_BUCKET.head(key);
   if (!head) {
     return new Response("Not found", {
@@ -254,6 +282,30 @@ async function handleKidsStoryAudio(
   return new Response(obj.body, { status: 206, headers });
 }
 
+async function handleKidsStoryAudio(
+  request: Request,
+  env: Env,
+  url: URL,
+  day: number,
+): Promise<Response> {
+  const rejected = checkAudioRequest(request, url, day, KIDS_STORY_COUNT);
+  if (rejected) return rejected;
+  const key = `sleep/en_kids/en/day${String(day).padStart(2, "0")}/voice_v${KIDS_STORIES_AUDIO_VERSION}.m4a`;
+  return streamAudioObject(request, env, key);
+}
+
+async function handleSleepAudio(
+  request: Request,
+  env: Env,
+  url: URL,
+  day: number,
+): Promise<Response> {
+  const rejected = checkAudioRequest(request, url, day, SLEEP_AUDIO_EPISODE_COUNT);
+  if (rejected) return rejected;
+  const key = `sleep/top365/developed/day${day}/voice_v${SLEEP_AUDIO_VOICE_VERSION}.m4a`;
+  return streamAudioObject(request, env, key);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -261,6 +313,11 @@ export default {
     const kidsAudioMatch = KIDS_STORIES_AUDIO_PATH.exec(url.pathname);
     if (kidsAudioMatch) {
       return handleKidsStoryAudio(request, env, url, Number(kidsAudioMatch[1]));
+    }
+
+    const sleepAudioMatch = SLEEP_AUDIO_PATH.exec(url.pathname);
+    if (sleepAudioMatch) {
+      return handleSleepAudio(request, env, url, Number(sleepAudioMatch[1]));
     }
 
     if (request.method !== "GET" && request.method !== "HEAD") {

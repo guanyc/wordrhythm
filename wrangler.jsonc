@@ -13,8 +13,10 @@
     "html_handling": "auto-trailing-slash"
   },
   // Private audio bucket shared with audio.andbible.com. worker/index.ts only
-  // reads the 50 children's story keys (sleep/en_kids/en/dayNN/voice_v4.m4a)
-  // for /listen/audio/kids/*; every other key in the bucket is unreachable here.
+  // reads two key families: the 50 children's story keys
+  // (sleep/en_kids/en/dayNN/voice_v4.m4a) for /listen/audio/kids/* and the 365
+  // Sleep Audio keys (sleep/top365/developed/dayN/voice_v1.m4a) for
+  // /listen/audio/sleep/*; every other key in the bucket is unreachable here.
   "r2_buckets": [
     {
       "binding": "AUDIO_BUCKET",

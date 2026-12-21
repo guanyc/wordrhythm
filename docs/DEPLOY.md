@@ -64,14 +64,16 @@ npm run build
 ## 推完自检（等 1–2 分钟再跑）
 
 ```bash
-# 首页 / 版本页 / 博客 / 经文页 / 儿童故事页五条路径都要 200
-for u in / /versions/kjv /blog/what-should-you-read-before-sleep /kjv/psalms/23/1 /kids-stories; do
+# 首页 / 版本页 / 博客 / 经文页 / 儿童故事页 / Sleep Audio 六条路径都要 200
+for u in / /versions/kjv /blog/what-should-you-read-before-sleep /kjv/psalms/23/1 /kids-stories /sleep; do
   printf "%-46s %s\n" "$u" "$(curl -s -o /dev/null -w '%{http_code}' https://wordrhythm.app$u)"
 done
 
-# 儿童故事音频（R2 流）要能回 206；跨站嵌入要 403
+# 儿童故事音频和 Sleep Audio（R2 流）要能回 206；跨站嵌入要 403
 curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=0-1023' https://wordrhythm.app/listen/audio/kids/day01.m4a        # 206
 curl -s -o /dev/null -w '%{http_code}\n' -H 'Sec-Fetch-Site: cross-site' https://wordrhythm.app/listen/audio/kids/day01.m4a  # 403
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Range: bytes=0-1023' https://wordrhythm.app/listen/audio/sleep/day001.m4a       # 206
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Sec-Fetch-Site: cross-site' https://wordrhythm.app/listen/audio/sleep/day001.m4a # 403
 
 # 归因是否还在（新版本每个 Play 链接都应带编码后的 referrer）
 curl -s https://wordrhythm.app/versions/kjv | grep -o 'utm_content%3D[a-z0-9_-]*' | sort -u
