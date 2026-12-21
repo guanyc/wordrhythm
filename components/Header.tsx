@@ -7,6 +7,7 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/versions", label: "Versions" },
   { href: "/kjv", label: "Read KJV" },
+  { href: "/kids-stories", label: "Kids Stories" },
   { href: "/bible-verses", label: "Verses by feeling" },
   { href: "/kjv-words", label: "KJV Words" },
   { href: "/blog", label: "Guides" },

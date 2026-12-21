@@ -11,5 +11,14 @@
     "directory": "./out",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Private audio bucket shared with audio.andbible.com. worker/index.ts only
+  // reads the 50 children's story keys (sleep/en_kids/en/dayNN/voice_v4.m4a)
+  // for /listen/audio/kids/*; every other key in the bucket is unreachable here.
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "kjvena"
+    }
+  ]
 }

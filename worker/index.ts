@@ -1,5 +1,6 @@
 /**
- * Fallback renderer for `/kjv/<book>/<chapter>/<verse>`.
+ * Fallback renderer for `/kjv/<book>/<chapter>/<verse>`, plus the audio stream
+ * for the children's stories on `/kids-stories`.
  *
  * scripts/kjv-verses.mjs writes one file per verse into `out/`, so the assets
  * binding normally answers these URLs without this code ever running. What is
@@ -9,6 +10,13 @@
  *
  * Keeping the page itself in lib/verse-page.mjs is what stops the pre-rendered
  * files and this fallback from disagreeing about how the same URL looks.
+ *
+ * `/listen/audio/kids/dayNN.m4a` streams `sleep/en_kids/en/dayNN/voice_v4.m4a`
+ * out of the private `kjvena` R2 bucket. The bucket holds every paid audio
+ * family, so this route only ever reads the 50 children's story keys — the
+ * day is validated as 1..50 and the key is built from that number, never from
+ * the request path. Same-origin only: a page on another site embedding the
+ * file sends `Sec-Fetch-Site: cross-site` (or its own Referer) and is refused.
  */
 
 import { versePage } from "../lib/verse-page.mjs";
@@ -17,8 +25,29 @@ interface AssetFetcher {
   fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>;
 }
 
+interface R2HeadResult {
+  size: number;
+  httpEtag?: string;
+}
+
+interface R2Body {
+  size: number;
+  httpEtag?: string;
+  body: ReadableStream | null;
+}
+
+/** The slice of the R2 binding this Worker uses (no @cloudflare/workers-types here). */
+interface R2BucketLike {
+  head(key: string): Promise<R2HeadResult | null>;
+  get(
+    key: string,
+    options?: { range?: { offset: number; length?: number } },
+  ): Promise<R2Body | null>;
+}
+
 export interface Env {
   ASSETS: AssetFetcher;
+  AUDIO_BUCKET: R2BucketLike;
 }
 
 interface BookIndex {
@@ -80,9 +109,159 @@ function notFoundPage(): string {
 
 const VERSE_PATH = /^\/kjv\/([a-z0-9-]+)\/(\d{1,3})\/(\d{1,3})\/?$/;
 
+// --- Children's stories audio (/kids-stories) ---------------------------------
+
+const KIDS_STORY_COUNT = 50;
+const KIDS_STORIES_AUDIO_PATH = /^\/listen\/audio\/kids\/day(\d{2})\.m4a$/;
+// Must match scripts/build-kids-stories.py (AUDIO_VERSION) and the app's audio_id
+// suffix: the catalogue says sleep_en_kids_day001_v4, the object lives in v4/.
+const KIDS_STORIES_AUDIO_VERSION = 4;
+
+/**
+ * True when the request comes from another site embedding the file as media
+ * (audio hotlinking). Browsers send `Sec-Fetch-Site: cross-site`; older ones
+ * only a foreign Referer. A missing header (direct navigation, some native
+ * players) is allowed — this raises the bar, it cannot make a public URL
+ * unshareable.
+ */
+function isCrossSiteMediaRequest(request: Request, url: URL): boolean {
+  if (request.headers.get("sec-fetch-site") === "cross-site") return true;
+  const referer = request.headers.get("referer");
+  if (!referer) return false;
+  try {
+    const host = new URL(referer).host;
+    // apex and www serve the same Worker; both count as "us".
+    const bare = (h: string) => h.replace(/^www\./, "");
+    return bare(host) !== bare(url.host);
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Single `bytes=` range against [total]. Returns null when there is no usable
+ * Range header (serve the whole file, which is a valid answer), or
+ * "unsatisfiable" for a 416. Multi-range requests are ignored (null) — media
+ * elements only ever ask for one.
+ */
+function parseByteRange(
+  header: string | null,
+  total: number,
+): { start: number; end: number } | "unsatisfiable" | null {
+  if (!header) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match) return null;
+  const [, rawStart, rawEnd] = match;
+  if (rawStart === "" && rawEnd === "") return "unsatisfiable";
+  if (rawStart === "") {
+    // Suffix range: the last N bytes (players use this to read the moov atom).
+    const suffix = Number(rawEnd);
+    if (!Number.isSafeInteger(suffix) || suffix <= 0) return "unsatisfiable";
+    return { start: Math.max(0, total - suffix), end: total - 1 };
+  }
+  const start = Number(rawStart);
+  const end =
+    rawEnd === "" ? total - 1 : Math.min(Number(rawEnd), total - 1);
+  if (!Number.isSafeInteger(start) || start < 0 || start > end || start >= total) {
+    return "unsatisfiable";
+  }
+  return { start, end };
+}
+
+async function handleKidsStoryAudio(
+  request: Request,
+  env: Env,
+  url: URL,
+  day: number,
+): Promise<Response> {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { allow: "GET, HEAD", "cache-control": "no-store" },
+    });
+  }
+  if (day < 1 || day > KIDS_STORY_COUNT) {
+    return new Response("Not found", {
+      status: 404,
+      headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  if (isCrossSiteMediaRequest(request, url)) {
+    return new Response("This audio can only be played on wordrhythm.app", {
+      status: 403,
+      headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+
+  const key = `sleep/en_kids/en/day${String(day).padStart(2, "0")}/voice_v${KIDS_STORIES_AUDIO_VERSION}.m4a`;
+  const head = await env.AUDIO_BUCKET.head(key);
+  if (!head) {
+    return new Response("Not found", {
+      status: 404,
+      headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  const total = head.size;
+
+  const headers = new Headers({
+    "content-type": "audio/mp4",
+    "accept-ranges": "bytes",
+    // Same-origin resource: stops another origin loading it as a media source
+    // even if the request-header checks above are stripped.
+    "cross-origin-resource-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "cache-control": "private, max-age=3600",
+  });
+  if (head.httpEtag) headers.set("etag", head.httpEtag);
+
+  if (request.method === "HEAD") {
+    headers.set("content-length", String(total));
+    return new Response(null, { status: 200, headers });
+  }
+
+  const range = parseByteRange(request.headers.get("range"), total);
+  if (range === "unsatisfiable") {
+    headers.set("content-range", `bytes */${total}`);
+    return new Response(null, { status: 416, headers });
+  }
+
+  if (!range) {
+    const obj = await env.AUDIO_BUCKET.get(key);
+    if (!obj) {
+      return new Response("Not found", {
+        status: 404,
+        headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    headers.set("content-length", String(total));
+    return new Response(obj.body, { status: 200, headers });
+  }
+
+  // Range read: R2 returns just the requested slice, so seeking never pulls
+  // the whole 1.6 MB file through the Worker.
+  const length = range.end - range.start + 1;
+  const obj = await env.AUDIO_BUCKET.get(key, {
+    range: { offset: range.start, length },
+  });
+  if (!obj) {
+    return new Response("Not found", {
+      status: 404,
+      headers: { "content-type": "text/plain;charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  headers.set("content-range", `bytes ${range.start}-${range.end}/${total}`);
+  headers.set("content-length", String(length));
+  return new Response(obj.body, { status: 206, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    const kidsAudioMatch = KIDS_STORIES_AUDIO_PATH.exec(url.pathname);
+    if (kidsAudioMatch) {
+      return handleKidsStoryAudio(request, env, url, Number(kidsAudioMatch[1]));
+    }
 
     if (request.method !== "GET" && request.method !== "HEAD") {
       return env.ASSETS.fetch(request);

@@ -30,6 +30,9 @@ export default function Footer() {
             <Link href="/take-a-break" className="hover:text-ink">
               Take a Break
             </Link>
+            <Link href="/kids-stories" className="hover:text-ink">
+              Kids Stories
+            </Link>
             <Link href="/blog" className="hover:text-ink">
               Guides
             </Link>

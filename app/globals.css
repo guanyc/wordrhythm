@@ -149,3 +149,15 @@ body {
     transform: scaleY(0.6);
   }
 }
+
+/* The /kids-stories player sits fixed to the bottom of the viewport while a
+   story is loaded; this keeps the footer clear of it. */
+body.has-kids-player {
+  padding-bottom: 7.5rem;
+}
+
+@media (min-width: 640px) {
+  body.has-kids-player {
+    padding-bottom: 5.5rem;
+  }
+}

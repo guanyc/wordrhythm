@@ -105,6 +105,29 @@ the app's KJV data changes:
 python3 scripts/build-kjv.py   # expects /Users/guanyc/StudioProjects/KJV_CUV
 ```
 
+## Bible Stories for Kids (`/kids-stories`)
+
+The web home of the app's "My First Bible Stories" series: 50 stories in two
+tabs (Old Testament 25 / New Testament 25), each card playing through one
+shared `<audio controls>` player. `/kids-stories#story-N` opens with that story
+selected and its testament tab active.
+
+- Story list + thumbnails: `data/kids-stories.json` and
+  `public/kids-stories/dayNN.webp`, generated from the app's
+  `assets/kids_stories_catalog.json` by `python3 scripts/build-kids-stories.py`.
+  Re-run it when the catalogue changes; `scripts/check-data.mjs` fails the build
+  if the data, the thumbnails and the Worker constants drift apart.
+- Audio: the page requests `/listen/audio/kids/dayNN.m4a`. Nothing is in
+  `out/` — `worker/index.ts` streams `sleep/en_kids/en/dayNN/voice_v4.m4a`
+  from the private `kjvena` R2 bucket (`AUDIO_BUCKET` binding in
+  `wrangler.jsonc`), with Range/206 so seeking and iOS work. Only days 1–50
+  are reachable; the key is built from the validated day number, never from
+  the request path.
+- Sharing: the stream route refuses cross-site requests (`Sec-Fetch-Site:
+  cross-site` or a foreign `Referer` → 403) and sends `Cross-Origin-Resource-
+  Policy: same-origin`, so another site embedding the audio gets nothing.
+  Direct opens (no `Referer` / `Sec-Fetch-Site`) are still allowed.
+
 ## Project structure
 
 ```
@@ -112,6 +135,7 @@ app/
   layout.tsx              # root layout + metadata
   globals.css             # palette (CSS vars) + rhythm equalizer animation
   page.tsx                # home: hero + rhythm flow + version grid + screenshot strip
+  kids-stories/page.tsx   # Bible Stories for Kids: 50-story library + audio player
   versions/page.tsx       # all translations
   versions/[slug]/page.tsx# per-version detail: icon, Play link, screenshots
   take-a-break/page.tsx
@@ -119,11 +143,15 @@ app/
   kjv/[book]/page.tsx     # chapter grid
   kjv/[book]/[chapter]/page.tsx  # the chapter itself (1,189 static pages)
 components/               # Header, Footer, Hero, RhythmFlow, VersionCard, Screenshots
+components/KidsStoriesPlayer.tsx  # client library tabs + shared <audio> player
 lib/versions.ts           # single source of truth for the version grid
 lib/kjv.ts                # KJV book/chapter lookup + app-link URLs
 lib/verse-page.mjs        # one verse page, shared by the build script and the Worker
-worker/index.ts           # 302 for a verse past the end of its chapter, 404 body
+worker/index.ts           # verse 302/404 fallback + /listen/audio/kids/* R2 stream
 scripts/kjv-verses.mjs    # writes 31,102 verse pages into out/ after next build
+scripts/build-kids-stories.py  # app catalogue -> data/kids-stories.json + public/kids-stories/
+data/kids-stories.json    # generated: 50 kids stories (title, ref, theme, thumb, audio)
+public/kids-stories/      # generated: 50 story thumbnails (480 px webp)
 public/apps/<slug>/       # icons + screenshots pulled from Google Play
 public/kjv/verse.css     # stylesheet shared by all 31,102 verse pages
 public/kjv-data/          # generated: 66 books of KJV text + books.json
