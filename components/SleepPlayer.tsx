@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import sleepAudio from "@/data/sleep-audio.json";
+import { SITE_ORIGIN, isEmbeddedOnOtherSite } from "@/lib/embed";
 
 interface Episode {
   day: number;
@@ -42,9 +43,16 @@ function NightSky() {
 
 export default function SleepPlayer() {
   const [day, setDay] = useState<number | null>(null);
+  const [embeddedElsewhere, setEmbeddedElsewhere] = useState(false);
 
   useEffect(() => {
     setDay(todayIndex(new Date()));
+  }, []);
+
+  // Own-site visits render unchanged; only a foreign iframe gets the
+  // attribution links (checked client-side so the static HTML stays clean).
+  useEffect(() => {
+    setEmbeddedElsewhere(isEmbeddedOnOtherSite());
   }, []);
 
   const episode = useMemo(
@@ -56,14 +64,36 @@ export default function SleepPlayer() {
     <div className="relative mt-10 overflow-hidden rounded-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 p-6 text-white shadow-card sm:p-10">
       <NightSky />
       <div className="relative">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200/80">
-          {episode ? `Tonight · Day ${episode.day} of ${EPISODES.length}` : "Tonight's episode"}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200/80">
+            {episode ? `Tonight · Day ${episode.day} of ${EPISODES.length}` : "Tonight's episode"}
+          </p>
+          {embeddedElsewhere && (
+            <a
+              href={`${SITE_ORIGIN}/sleep`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-semibold text-amber-200 underline decoration-amber-200/40 underline-offset-2 hover:decoration-amber-200"
+            >
+              wordrhythm.app
+            </a>
+          )}
+        </div>
         {episode ? (
           <>
             <h2 className="mt-4 font-serif text-2xl font-semibold tracking-tight text-amber-50 sm:text-3xl">
               {episode.reference}
             </h2>
+            {embeddedElsewhere && (
+              <a
+                href={`${SITE_ORIGIN}/sleep`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block text-xs font-semibold text-amber-200 underline decoration-amber-200/40 underline-offset-2 hover:decoration-amber-200"
+              >
+                wordrhythm.app
+              </a>
+            )}
             <p className="mt-3 max-w-xl text-lg italic leading-relaxed text-indigo-100/90">
               &ldquo;{episode.verse}&rdquo;
             </p>
