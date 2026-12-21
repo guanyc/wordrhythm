@@ -25,6 +25,23 @@ interface Story {
 
 const STORIES = storiesData.stories as Story[];
 
+const SITE_ORIGIN = "https://wordrhythm.app";
+
+/**
+ * True when this page is framed by a page on another origin. Reading
+ * window.top.location throws for a cross-origin parent, which is the signal;
+ * top-level visits and same-origin frames return false. Used to append an
+ * attribution link only when someone else embeds the player.
+ */
+function isEmbeddedOnOtherSite(): boolean {
+  try {
+    if (window.top === null || window.top === window.self) return false;
+    return window.top.location.origin !== window.location.origin;
+  } catch {
+    return true;
+  }
+}
+
 function formatDuration(totalSec: number): string {
   const minutes = Math.floor(totalSec / 60);
   const seconds = totalSec % 60;
@@ -82,6 +99,7 @@ function CloseIcon() {
 export default function KidsStoriesPlayer() {
   const [testament, setTestament] = useState<"OT" | "NT">("OT");
   const [active, setActive] = useState<Story | null>(null);
+  const [embeddedElsewhere, setEmbeddedElsewhere] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [plateIndex, setPlateIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -131,6 +149,12 @@ export default function KidsStoriesPlayer() {
     if (dialog?.open) dialog.close();
     resetPlayer();
   }, [resetPlayer]);
+
+  // Own-site visits render unchanged; only a foreign iframe gets the
+  // attribution links (checked client-side so the static HTML stays clean).
+  useEffect(() => {
+    setEmbeddedElsewhere(isEmbeddedOnOtherSite());
+  }, []);
 
   // Deep link: #story-N opens that story (and its testament tab) on load.
   useEffect(() => {
@@ -285,6 +309,16 @@ export default function KidsStoriesPlayer() {
               <h2 className="truncate text-base font-semibold leading-snug sm:text-lg">
                 {story.title}
               </h2>
+              {embeddedElsewhere && (
+                <a
+                  href={`${SITE_ORIGIN}/kids-stories#story-${story.day}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 block truncate text-xs font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand"
+                >
+                  wordrhythm.app
+                </a>
+              )}
             </div>
             <button
               type="button"
@@ -364,9 +398,21 @@ export default function KidsStoriesPlayer() {
               >
                 Previous
               </button>
-              <span className="text-xs text-muted">
-                Story {story.day} of {STORIES.length}
-              </span>
+              <div className="flex min-w-0 flex-col items-center gap-0.5">
+                <span className="text-xs text-muted">
+                  Story {story.day} of {STORIES.length}
+                </span>
+                {embeddedElsewhere && (
+                  <a
+                    href={`${SITE_ORIGIN}/kids-stories#story-${story.day}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-semibold text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand"
+                  >
+                    wordrhythm.app
+                  </a>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => stepStory(1)}
