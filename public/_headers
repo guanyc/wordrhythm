@@ -1,0 +1,7 @@
+# Block other sites from embedding the pages in an iframe (clickjacking).
+# Workers static assets applies these to every static asset response; the
+# Worker-generated pages (/kjv fallback, 404) carry the same two headers from
+# worker/index.ts because _headers rules do not apply to Worker responses.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'

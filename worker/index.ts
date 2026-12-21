@@ -114,6 +114,14 @@ function notFoundPage(): string {
 
 const VERSE_PATH = /^\/kjv\/([a-z0-9-]+)\/(\d{1,3})\/(\d{1,3})\/?$/;
 
+// Same framing guard as public/_headers: _headers rules only reach static asset
+// responses, so the Worker attaches them to the HTML pages it renders itself
+// (verse fallback, redirect misses and the 404 page).
+const FRAME_GUARD_HEADERS: Record<string, string> = {
+  "x-frame-options": "SAMEORIGIN",
+  "content-security-policy": "frame-ancestors 'self'",
+};
+
 // --- Children's stories audio (/kids-stories) ---------------------------------
 
 const KIDS_STORY_COUNT = 50;
@@ -335,7 +343,7 @@ export default {
       );
       return new Response(fallback.ok ? fallback.body : notFoundPage(), {
         status: 404,
-        headers: { "content-type": "text/html;charset=utf-8" },
+        headers: { "content-type": "text/html;charset=utf-8", ...FRAME_GUARD_HEADERS },
       });
     }
 
@@ -348,7 +356,7 @@ export default {
     if (!book || chapter < 1 || chapter > book.chapters.length) {
       return new Response(notFoundPage(), {
         status: 404,
-        headers: { "content-type": "text/html;charset=utf-8" },
+        headers: { "content-type": "text/html;charset=utf-8", ...FRAME_GUARD_HEADERS },
       });
     }
 
@@ -356,7 +364,7 @@ export default {
     if (!verses) {
       return new Response(notFoundPage(), {
         status: 404,
-        headers: { "content-type": "text/html;charset=utf-8" },
+        headers: { "content-type": "text/html;charset=utf-8", ...FRAME_GUARD_HEADERS },
       });
     }
 
@@ -377,6 +385,7 @@ export default {
           "content-type": "text/html;charset=utf-8",
           // The text never changes; the template might.
           "cache-control": "public, max-age=600, s-maxage=86400",
+          ...FRAME_GUARD_HEADERS,
         },
       },
     );
