@@ -9,6 +9,12 @@ interface Plate {
   url: string;
 }
 
+interface Caption {
+  startSec: number;
+  endSec: number;
+  text: string;
+}
+
 interface Story {
   day: number;
   slug: string;
@@ -22,9 +28,11 @@ interface Story {
   thumb: string;
   plates: Plate[];
   audio: string;
+  captions?: Caption[];
 }
 
 const STORIES = storiesData.stories as Story[];
+const CAPTIONS_STORAGE_KEY = "kids-stories-captions-on";
 
 function formatDuration(totalSec: number): string {
   const minutes = Math.floor(totalSec / 60);
@@ -38,6 +46,17 @@ function plateIndexFor(plates: Plate[], time: number): number {
     if (time >= plates[i].startSec) index = i;
   }
   return index;
+}
+
+/** The caption line spoken at [time], or "" when off-window (held through its trailing pause). */
+function captionTextFor(captions: Caption[] | undefined, time: number): string {
+  if (!captions) return "";
+  for (let i = captions.length - 1; i >= 0; i--) {
+    if (time >= captions[i].startSec) {
+      return time <= captions[i].endSec ? captions[i].text : "";
+    }
+  }
+  return "";
 }
 
 function PlayIcon() {
@@ -65,6 +84,14 @@ function CloseIcon() {
   );
 }
 
+function CaptionsIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-8 8H9.5v-.5h-2v3h2V14H11v1a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1H10a1 1 0 0 1 1 1v1Zm7.5 0H17v-.5h-2v3h2V14h1.5v1a1 1 0 0 1-1 1H13a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v1Z" />
+    </svg>
+  );
+}
+
 /**
  * The /kids-stories grid + one shared story dialog.
  *
@@ -86,6 +113,8 @@ export default function KidsStoriesPlayer() {
   const [embeddedElsewhere, setEmbeddedElsewhere] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [plateIndex, setPlateIndex] = useState(0);
+  const [captionsOn, setCaptionsOn] = useState(false);
+  const [caption, setCaption] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -94,6 +123,7 @@ export default function KidsStoriesPlayer() {
     setActive(story);
     setPlateIndex(0);
     setPlaying(false);
+    setCaption("");
     const audio = audioRef.current;
     if (audio) {
       const absolute = new URL(story.audio, window.location.origin).href;
@@ -140,6 +170,15 @@ export default function KidsStoriesPlayer() {
     setEmbeddedElsewhere(isEmbeddedOnOtherSite());
   }, []);
 
+  // Restore the caption preference so a reader who turned captions on keeps them on.
+  useEffect(() => {
+    try {
+      setCaptionsOn(window.localStorage.getItem(CAPTIONS_STORAGE_KEY) === "1");
+    } catch {
+      // Storage blocked (private mode): captions stay off, which is the safe default.
+    }
+  }, []);
+
   // Deep link: #story-N opens that story (and its testament tab) on load.
   useEffect(() => {
     const applyHash = () => {
@@ -159,7 +198,22 @@ export default function KidsStoriesPlayer() {
   const syncPlate = () => {
     const audio = audioRef.current;
     if (!audio || !active) return;
-    setPlateIndex(plateIndexFor(active.plates, audio.currentTime));
+    const time = audio.currentTime;
+    setPlateIndex(plateIndexFor(active.plates, time));
+    setCaption(captionsOn ? captionTextFor(active.captions, time) : "");
+  };
+
+  const toggleCaptions = () => {
+    if (!active || !active.captions || active.captions.length === 0) return;
+    const next = !captionsOn;
+    setCaptionsOn(next);
+    try {
+      window.localStorage.setItem(CAPTIONS_STORAGE_KEY, next ? "1" : "0");
+    } catch {
+      // Ignore storage failures; the in-session toggle still works.
+    }
+    const audio = audioRef.current;
+    setCaption(next && audio ? captionTextFor(active.captions, audio.currentTime) : "");
   };
 
   const seekToPlate = (index: number) => {
@@ -188,6 +242,7 @@ export default function KidsStoriesPlayer() {
   // single <audio> element exists in the DOM on the very first tap (a ref
   // assigned during that tap's state update would still be null).
   const story = active ?? STORIES[0];
+  const hasCaptions = !!story.captions && story.captions.length > 0;
 
   const visible = STORIES.filter((s) => s.testament === testament);
   const tabs: { key: "OT" | "NT"; label: string; count: number }[] = [
@@ -304,14 +359,32 @@ export default function KidsStoriesPlayer() {
                 </a>
               )}
             </div>
-            <button
-              type="button"
-              onClick={closeDialog}
-              aria-label="Close player"
-              className="-mr-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
-            >
-              <CloseIcon />
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {hasCaptions && (
+                <button
+                  type="button"
+                  onClick={toggleCaptions}
+                  aria-pressed={captionsOn}
+                  aria-label={captionsOn ? "Hide captions" : "Show captions"}
+                  title={captionsOn ? "Captions on" : "Captions off"}
+                  className={`grid h-9 w-9 place-items-center rounded-full transition-colors ${
+                    captionsOn
+                      ? "bg-brand/10 text-brand"
+                      : "text-muted hover:bg-black/5 hover:text-ink"
+                  }`}
+                >
+                  <CaptionsIcon />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={closeDialog}
+                aria-label="Close player"
+                className="-mr-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+              >
+                <CloseIcon />
+              </button>
+            </div>
           </div>
 
           <div className="mt-3 shrink-0 px-4 sm:px-5">
@@ -344,6 +417,11 @@ export default function KidsStoriesPlayer() {
                   />
                 ))}
               </div>
+              {captionsOn && caption && (
+                <p className="pointer-events-none absolute inset-x-3 bottom-8 mx-auto max-w-xl rounded-lg bg-black/65 px-3 py-2 text-center text-sm font-medium leading-snug text-white sm:text-base">
+                  {caption}
+                </p>
+              )}
             </div>
           </div>
 

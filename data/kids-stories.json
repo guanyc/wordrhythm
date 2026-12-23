@@ -37,7 +37,374 @@
           "url": "https://cards.andbible.com/media/v1/kids_stories/en/day01/04.webp"
         }
       ],
-      "audio": "/listen/audio/kids/day01.m4a"
+      "audio": "/listen/audio/kids/day01.m4a",
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.3,
+          "text": "In the very beginning, there was nothing yet."
+        },
+        {
+          "startSec": 3.78,
+          "endSec": 8.58,
+          "text": "No sun. No moon. No stars in the sky."
+        },
+        {
+          "startSec": 9.06,
+          "endSec": 12.3,
+          "text": "Everything was dark and very quiet."
+        },
+        {
+          "startSec": 12.78,
+          "endSec": 16.92,
+          "text": "Then God spoke, and everything began to change."
+        },
+        {
+          "startSec": 17.4,
+          "endSec": 21.0,
+          "text": "This is the story of how God made the world."
+        },
+        {
+          "startSec": 21.72,
+          "endSec": 24.98,
+          "text": "God said, \"Let there be light.\""
+        },
+        {
+          "startSec": 25.46,
+          "endSec": 28.14,
+          "text": "And light shone across the darkness."
+        },
+        {
+          "startSec": 28.62,
+          "endSec": 32.62,
+          "text": "God called the light day and the darkness night."
+        },
+        {
+          "startSec": 33.1,
+          "endSec": 37.48,
+          "text": "There was evening, and there was morning, the first day."
+        },
+        {
+          "startSec": 37.96,
+          "endSec": 41.74,
+          "text": "Then God made the sky high above the earth."
+        },
+        {
+          "startSec": 42.22,
+          "endSec": 45.54,
+          "text": "He gathered the waters together into great seas."
+        },
+        {
+          "startSec": 46.02,
+          "endSec": 50.26,
+          "text": "Dry land appeared, with mountains and green valleys."
+        },
+        {
+          "startSec": 50.74,
+          "endSec": 55.12,
+          "text": "God said, \"Let the earth grow plants.\""
+        },
+        {
+          "startSec": 55.6,
+          "endSec": 60.92,
+          "text": "Grass and flowers and fruit trees began to grow."
+        },
+        {
+          "startSec": 61.4,
+          "endSec": 65.3,
+          "text": "Plants dropped seeds so more plants could grow."
+        },
+        {
+          "startSec": 65.78,
+          "endSec": 68.18,
+          "text": "God saw that it was good."
+        },
+        {
+          "startSec": 68.66,
+          "endSec": 73.02,
+          "text": "Then God placed a bright sun in the sky for the day."
+        },
+        {
+          "startSec": 73.5,
+          "endSec": 77.1,
+          "text": "He placed the moon and the stars for the night."
+        },
+        {
+          "startSec": 77.58,
+          "endSec": 81.82,
+          "text": "The sun warmed the earth, and the moon glowed softly."
+        },
+        {
+          "startSec": 82.3,
+          "endSec": 86.66,
+          "text": "They helped mark the seasons, the days, and the years."
+        },
+        {
+          "startSec": 87.14,
+          "endSec": 89.54,
+          "text": "God saw that it was good."
+        },
+        {
+          "startSec": 90.02,
+          "endSec": 94.78,
+          "text": "Next, God filled the seas with fish and swimming creatures."
+        },
+        {
+          "startSec": 95.26,
+          "endSec": 98.6,
+          "text": "He filled the sky with birds of every color."
+        },
+        {
+          "startSec": 99.08,
+          "endSec": 102.52,
+          "text": "Big eagles soared high above the clouds."
+        },
+        {
+          "startSec": 103.0,
+          "endSec": 105.96,
+          "text": "Little sparrows hopped from branch to branch."
+        },
+        {
+          "startSec": 106.44,
+          "endSec": 111.2,
+          "text": "Fish darted through the water, and birds sang in the trees."
+        },
+        {
+          "startSec": 111.68,
+          "endSec": 114.08,
+          "text": "God saw that it was good."
+        },
+        {
+          "startSec": 114.56,
+          "endSec": 117.84,
+          "text": "Then God made the animals that walk on the land."
+        },
+        {
+          "startSec": 118.32,
+          "endSec": 121.62,
+          "text": "He made gentle sheep and strong oxen."
+        },
+        {
+          "startSec": 122.1,
+          "endSec": 125.26,
+          "text": "He made quick deer and playful puppies."
+        },
+        {
+          "startSec": 125.74,
+          "endSec": 129.22,
+          "text": "He made tall giraffes and tiny mice."
+        },
+        {
+          "startSec": 129.7,
+          "endSec": 133.6,
+          "text": "God looked at all the animals, and He smiled."
+        },
+        {
+          "startSec": 134.08,
+          "endSec": 137.78,
+          "text": "The animals found their food, and they were happy."
+        },
+        {
+          "startSec": 138.26,
+          "endSec": 141.88,
+          "text": "Finally, God made something very special."
+        },
+        {
+          "startSec": 142.6,
+          "endSec": 146.1,
+          "text": "He made the first man and the first woman."
+        },
+        {
+          "startSec": 146.58,
+          "endSec": 150.74,
+          "text": "He made them in His own image, to care for the world."
+        },
+        {
+          "startSec": 151.22,
+          "endSec": 155.0,
+          "text": "God told them to take care of the garden and the animals."
+        },
+        {
+          "startSec": 155.48,
+          "endSec": 158.82,
+          "text": "God gave them fruit and vegetables for food."
+        },
+        {
+          "startSec": 159.3,
+          "endSec": 163.0,
+          "text": "God blessed them and loved them very much."
+        },
+        {
+          "startSec": 163.48,
+          "endSec": 166.28,
+          "text": "God looked at everything He had made."
+        },
+        {
+          "startSec": 166.76,
+          "endSec": 168.64,
+          "text": "It was all very good."
+        },
+        {
+          "startSec": 169.36,
+          "endSec": 174.0,
+          "text": "On the seventh day, God rested from all His work."
+        },
+        {
+          "startSec": 174.48,
+          "endSec": 177.36,
+          "text": "He blessed that day and made it holy."
+        },
+        {
+          "startSec": 177.84,
+          "endSec": 181.62,
+          "text": "The whole world was full of life and peace."
+        },
+        {
+          "startSec": 182.34,
+          "endSec": 185.9,
+          "text": "Genesis 1:1 in the King James Version says:"
+        },
+        {
+          "startSec": 186.62,
+          "endSec": 190.5,
+          "text": "In the beginning God created the heaven and the earth."
+        },
+        {
+          "startSec": 191.46,
+          "endSec": 194.76,
+          "text": "That means God is the maker of everything we see."
+        },
+        {
+          "startSec": 195.24,
+          "endSec": 199.64,
+          "text": "He made the sky, the sea, the animals, and you."
+        },
+        {
+          "startSec": 200.12,
+          "endSec": 204.86,
+          "text": "Everything He made has a purpose and is full of beauty."
+        },
+        {
+          "startSec": 205.58,
+          "endSec": 208.26,
+          "text": "What can we learn from the story of creation?"
+        },
+        {
+          "startSec": 208.74,
+          "endSec": 211.7,
+          "text": "God is a good and loving maker."
+        },
+        {
+          "startSec": 212.18,
+          "endSec": 215.16,
+          "text": "Everything He made came from His love."
+        },
+        {
+          "startSec": 215.64,
+          "endSec": 220.0,
+          "text": "When we look at the world around us, we can see His care."
+        },
+        {
+          "startSec": 220.48,
+          "endSec": 225.94,
+          "text": "The flowers and stars and animals are gifts for us."
+        },
+        {
+          "startSec": 226.42,
+          "endSec": 229.16,
+          "text": "You are made in God's image too."
+        },
+        {
+          "startSec": 229.64,
+          "endSec": 232.86,
+          "text": "That means you are special, and you are loved."
+        },
+        {
+          "startSec": 233.34,
+          "endSec": 236.96,
+          "text": "We can thank God for making such a wonderful world."
+        },
+        {
+          "startSec": 237.68,
+          "endSec": 240.74,
+          "text": "Every new day is a gift from God."
+        },
+        {
+          "startSec": 241.22,
+          "endSec": 245.18,
+          "text": "The stars remind us that God is always near."
+        },
+        {
+          "startSec": 245.66,
+          "endSec": 248.96,
+          "text": "We can say thank You to God every day."
+        },
+        {
+          "startSec": 249.68,
+          "endSec": 250.88,
+          "text": "Let's pray together."
+        },
+        {
+          "startSec": 251.12,
+          "endSec": 255.48,
+          "text": "Dear God, thank You for the beautiful world You made."
+        },
+        {
+          "startSec": 255.72,
+          "endSec": 260.38,
+          "text": "Thank You for the sun, the animals, and the green grass."
+        },
+        {
+          "startSec": 260.62,
+          "endSec": 264.5,
+          "text": "Thank You for the moon and all the stars at night."
+        },
+        {
+          "startSec": 264.74,
+          "endSec": 268.66,
+          "text": "Help us to be kind to the animals and people around us."
+        },
+        {
+          "startSec": 268.9,
+          "endSec": 272.46,
+          "text": "Thank You for making us and loving us so much."
+        },
+        {
+          "startSec": 272.7,
+          "endSec": 275.82,
+          "text": "Help us to take good care of Your world."
+        },
+        {
+          "startSec": 276.06,
+          "endSec": 278.62,
+          "text": "In Jesus' name, Amen."
+        },
+        {
+          "startSec": 279.34,
+          "endSec": 281.5,
+          "text": "Thank you for listening to The Creation."
+        },
+        {
+          "startSec": 281.98,
+          "endSec": 285.88,
+          "text": "Look around you today at all the good things."
+        },
+        {
+          "startSec": 286.36,
+          "endSec": 289.61,
+          "text": "God made them, and God made you."
+        },
+        {
+          "startSec": 290.09,
+          "endSec": 292.65,
+          "text": "God loves you very much."
+        },
+        {
+          "startSec": 293.13,
+          "endSec": 294.15,
+          "text": "Goodbye for now."
+        }
+      ]
     },
     {
       "day": 2,

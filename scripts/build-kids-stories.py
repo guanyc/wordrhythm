@@ -97,22 +97,37 @@ def main() -> int:
             }
             for shot in shots
         ]
-        rows.append(
-            {
-                "day": day,
-                "slug": story["slug"],
-                "title": story["title"],
-                "testament": story["testament"],
-                "scripture": story["scripture_ref"],
-                "reference": story["reference"],
-                "theme": story["theme"],
-                "ageBand": story["age_band"],
-                "durationSec": round(story["duration_s"]),
-                "thumb": f"/kids-stories/{day_dir}.webp",
-                "plates": plates,
-                "audio": f"/listen/audio/kids/{day_dir}.m4a",
-            }
+        # Line-level narration captions, only for stories whose catalogue ships them (the
+        # Android studio tool adds a `captions` array with start_s/end_s/text per line).
+        raw_captions = sorted(
+            story.get("captions", []), key=lambda c: float(c["start_s"])
         )
+        captions = [
+            {
+                "startSec": round(float(c["start_s"]), 2),
+                "endSec": round(float(c["end_s"]), 2),
+                "text": c["text"],
+            }
+            for c in raw_captions
+            if c.get("text")
+        ]
+        row = {
+            "day": day,
+            "slug": story["slug"],
+            "title": story["title"],
+            "testament": story["testament"],
+            "scripture": story["scripture_ref"],
+            "reference": story["reference"],
+            "theme": story["theme"],
+            "ageBand": story["age_band"],
+            "durationSec": round(story["duration_s"]),
+            "thumb": f"/kids-stories/{day_dir}.webp",
+            "plates": plates,
+            "audio": f"/listen/audio/kids/{day_dir}.m4a",
+        }
+        if captions:
+            row["captions"] = captions
+        rows.append(row)
 
     out = {
         "generatedFrom": "MyApplication/app/src/main/assets/kids_stories_catalog.json",
