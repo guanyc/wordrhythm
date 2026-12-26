@@ -295,6 +295,8 @@ export const versions: BibleVersion[] = [
     playUrl:
       "https://play.google.com/store/apps/details?id=com.gyc.ace.yoruba",
     icon: "/apps/yoruba/icon.png",
+    feature: "/apps/yoruba/feature.webp",
+    screenshots: shots("yoruba"),
   },
   {
     // Same two-text layout as Yorùbá, but the Igbo text covers every KJV verse
