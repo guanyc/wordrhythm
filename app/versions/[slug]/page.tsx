@@ -28,6 +28,8 @@ function ogLocale(lang: string): string {
       return "fr_FR";
     case "sw":
       return "sw_KE";
+    case "ko":
+      return "ko_KR";
     default:
       return "en_US";
   }
@@ -212,8 +214,12 @@ export default async function VersionPage({
 
           {version.dailySlots === false ? (
             <p className="mt-3 text-sm text-muted">
-              A focused reader without devotional slots — reading, search,
-              highlights, tags and memorization. {audioNote(version.slug)}
+              {version.dailySlotsNote ?? (
+                <>
+                  A focused reader without devotional slots — reading, search,
+                  highlights, tags and memorization. {audioNote(version.slug)}
+                </>
+              )}
             </p>
           ) : (
             <p className="mt-3 text-sm text-muted">

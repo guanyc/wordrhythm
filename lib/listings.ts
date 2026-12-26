@@ -1569,6 +1569,119 @@ const arabicQuick: StoreListing = {
   ],
 };
 
+const krv: StoreListing = {
+  intro: [
+    "개역한글 성경 is a complete, offline Korean Bible built around the Korean Revised Version (개역한글). All 66 books and 31,085 verses live on the device, so the text opens wherever you are — no signal needed.",
+    "Korean is the default interface language, with English available in Settings. The App is free with banner ads, and an optional Pro subscription removes ads and unlocks additional study tools. The full Bible text is free — Pro never gates Scripture.",
+  ],
+  sections: [
+    {
+      heading: "Read comfortably",
+      blocks: [
+        {
+          list: [
+            "Continue Reading opens exactly where you left off",
+            "Clean reading view with adjustable font size and font family",
+            "Light and dark themes, with comfortable night-time brightness",
+            "Book / chapter / verse locator for instant navigation",
+            "Chapter navigation buttons, slide view and auto-scroll",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Find a verse in Korean",
+      blocks: [
+        {
+          list: [
+            "Full-text search across all 31,085 verses, with the index ready on first launch",
+            "Basic word, phrase and prefix search is free; advanced operators (OR, AND, NOT, NEAR, |) are part of Pro",
+            "Sixty ready-made Korean topic searches, such as 사랑, 믿음, 소망 and 은혜",
+            "Results grouped by book, with search history and expandable groups",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Mark what matters",
+      blocks: [
+        {
+          list: [
+            "Five highlight colours with a clear meaning: Christ and gospel, God and promise, life and growth, hope and eternity, warning and sin",
+            "Colour-vision-friendly palette and custom highlight colours",
+            "Favourites, bookmarks and personal notes",
+            "Doctrine, Topic and Life tags stored under stable keys with Korean labels, so your data survives a language switch and a restore",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Remember Scripture",
+      blocks: [
+        {
+          list: [
+            "Three memorization levels, with the text hidden for review",
+            "Clear in-progress and mastered states",
+            "Filter and sort your memorized verses",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Keep reading",
+      blocks: [
+        {
+          list: [
+            "Nineteen reading plans named in Korean, from the three-year sequential plan to M'Cheyne, the New Testament in 100 days, Psalms, Proverbs, Acts and short topical plans",
+            "Reading statistics, streaks and progress",
+            "Home-screen widgets with the daily verse or a favourite verse",
+            "Optional on-device text-to-speech with selectable voice, rate and pitch, and auto-continue across chapters and books",
+            "Share verses as text or images",
+            "Manual backup and restore to a JSON file you choose through the system picker",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Free, with an optional Pro subscription",
+      blocks: [
+        {
+          list: [
+            "Banner ads support free distribution; the complete Bible text is always free",
+            "Pro is an optional monthly or yearly subscription through Google Play and can be cancelled any time in Google Play",
+            "Pro removes ads and unlocks chapter summaries and review cards (chapter 1 of every book is free, and both chapter review and My Library export have a 7-day trial from install)",
+            "Pro also unlocks advanced search operators, My Library export to CSV, Markdown, JSON or Notion, a custom share signature with control over the promotion link, and the weekly statistics card",
+            "Prices, any introductory free trial and the amount charged are shown by Google Play before you confirm; subscriptions renew automatically unless cancelled",
+            "Restore Purchase queries Google Play, so reinstalling on a new device does not mean paying twice",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Privacy and data",
+      blocks: [
+        {
+          list: [
+            "Reading data is stored locally on your device; there is no app account, in-app cloud backup or cloud sync",
+            "Manual backup and restore exports a JSON file to a folder you choose; restore can merge or replace, and the file stays wherever you put it",
+            "Text-to-speech uses the Android system engine and the voice available on your device",
+            "Banner ads are served by Google AdMob with consent handled through Google's User Messaging Platform; declining consent keeps non-personalized ads, and active Pro subscribers see no ads",
+            "Analytics and crash reports are on by default and can be switched off independently in Settings; in the EEA, UK and Switzerland the initial setting follows your choice on the ad consent form",
+            "Analytics sends screen and feature interactions, truncated search terms, references to opened, bookmarked and shared verses, reading-plan activity, and paywall, purchase and entitlement events; Firebase may also process installation identifiers, IP-derived approximate location and automatic purchase events",
+            "Crashlytics sends diagnostics; Firebase services use identifiers, so telemetry is not completely anonymous and purchase events may be associated with other activity",
+            "Turning off collection does not delete data already sent or guarantee that every SDK transmission stops immediately",
+          ],
+        },
+      ],
+    },
+  ],
+  closing: [
+    "Read. Search. Mark. Memorize.",
+    "개역한글 (Korean Revised Version, 1952/1961) — public domain; 66 books, 31,085 verses.",
+    "Not on Google Play yet — coming soon.",
+  ],
+};
+
 export const listings: Record<string, StoreListing> = {
   kjv,
   asv,
@@ -1583,6 +1696,7 @@ export const listings: Record<string, StoreListing> = {
   swahili,
   "sv1917-quick": sv1917Quick,
   arabic: arabicQuick,
+  krv,
 };
 
 export function getListing(slug: string): StoreListing | undefined {

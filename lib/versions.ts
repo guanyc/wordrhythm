@@ -72,6 +72,12 @@ export interface BibleVersion {
   ttsNote?: string;
   /** Set false for Quick/basic readers that do not ship devotional slots. */
   dailySlots?: boolean;
+  /**
+   * Optional replacement for the generic no-devotional-slots sentence on the
+   * version page, e.g. when an app is still pre-launch and its framing should
+   * not use the "focused reader" wording.
+   */
+  dailySlotsNote?: string;
   /** Localised label for the before-bed slot, e.g. "睡前", "Noche", "Nuit". */
   sleepSlotLabel?: string;
   /** Android package id (if published) */
@@ -418,6 +424,33 @@ export const versions: BibleVersion[] = [
     icon: "/apps/arabic/icon.png",
     feature: "/apps/arabic/feature.png",
     screenshots: shots("arabic"),
+  },
+  {
+    // Pre-launch: the description and privacy policy go up first, because Play
+    // Console asks for the policy URL before the first upload. Quick lineage
+    // (개역한글 only, Korean interface with an English option), so it does not
+    // ship devotional slots yet — but the store copy presents it as a complete
+    // reader and must not call it "quick". Do not claim daily devotionals
+    // until they are actually bundled and live.
+    //
+    // Banner advertising (AdMob) is live in the build and Pro is an optional
+    // Google Play subscription, so both are covered by the privacy policy.
+    slug: "krv",
+    code: "KRV",
+    name: "개역한글 성경",
+    listing: "Word Rhythm: 개역한글 성경",
+    storeTitle: "성경 - 개역한글",
+    language: "한국어",
+    lang: "ko",
+    summary:
+      "The complete Korean Revised Version (개역한글) offline — 66 books and 31,085 verses, with Korean-language search, highlights, tags, memorization, reading plans, widgets and on-device text-to-speech.",
+    status: "planned",
+    audio: "tts",
+    dailySlots: false,
+    dailySlotsNote:
+      "A complete offline Bible reader — reading, search, highlights, notes, tags, memorization, reading plans and on-device text-to-speech. Daily devotional content is not part of this release yet.",
+    package: "com.gyc.ace.krv_quick",
+    icon: "/apps/krv/icon.png",
   },
 ];
 

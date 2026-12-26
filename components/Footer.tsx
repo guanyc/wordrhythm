@@ -24,6 +24,9 @@ export default function Footer() {
             <Link href="/projects/arabic" className="hover:text-ink">
               Arabic quick
             </Link>
+            <Link href="/projects/krv" className="hover:text-ink">
+              KRV
+            </Link>
             <Link href="/kjv-words" className="hover:text-ink">
               KJV Words
             </Link>
