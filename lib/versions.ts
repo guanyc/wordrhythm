@@ -129,7 +129,7 @@ export const versions: BibleVersion[] = [
       "https://play.google.com/store/apps/details?id=com.gyc.ace.kjv",
     icon: "/apps/kjv/icon.png",
     ogImage: "/brand/og-kjv.jpg",
-    screenshots: shots("kjv"),
+    screenshots: shots("kjv", 8),
   },
   {
     slug: "asv",
