@@ -218,21 +218,22 @@ export const versions = [
     package: "com.gyc.ace.arabic_quick",
   },
   {
-    // Pre-launch: no Play listing yet, so status is "planned" and llms.mjs
-    // prints "coming soon" instead of a link. Quick lineage (개역한글 only,
-    // no devotional slots yet), framed as a complete reader — do not call it
-    // "quick" in the summary. Keep in sync with lib/versions.ts.
+    // Live on Play since 2026-12-30: listing "성경 개역한글 - 오프라인 묵상·통독",
+    // package com.gyc.ace.krv_quick. status is omitted so check-data.mjs reads
+    // it as "live" and llms.mjs prints the store link. 개역한글 only with a
+    // Korean interface; do not call it "quick" in the summary. The app ships
+    // the four daily devotional slots, so noSlots is gone. Keep in sync with
+    // lib/versions.ts.
     slug: "krv",
     name: "개역한글 성경",
     listing: "Word Rhythm: 개역한글 성경",
     summary:
-      "complete offline Korean Revised Version (개역한글) reader for 66 books and 31,085 verses, with Korean-language search, highlights, tags, memorization and reading plans but no devotional content yet",
+      "the complete Korean Revised Version (개역한글) offline for 66 books and 31,085 verses, with Korean-language search, four daily devotional slots, highlights, tags, memorization and reading plans",
     language: "한국어",
     lang: "ko",
     audio: "tts",
     audioNote: "text-to-speech audio",
-    noSlots: true,
-    status: "planned",
+    sleepLabel: "잠들기 전",
     package: "com.gyc.ace.krv_quick",
   },
 ];

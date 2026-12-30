@@ -7,7 +7,7 @@ import { getVersion } from "@/lib/versions";
 export const metadata: Metadata = {
   title: "개역한글 성경 — Korean Revised Version (KRV)",
   description:
-    "A complete, offline reader for the public-domain Korean Revised Version (개역한글) — 66 books, 31,085 verses, Korean-language search, highlights, tags, memorization, reading plans and on-device text-to-speech.",
+    "A complete, offline Korean Bible for the public-domain 개역한글 — 66 books, 31,085 verses, Korean-language search, daily devotionals, highlights, tags, memorization, reading plans and on-device text-to-speech.",
   alternates: { canonical: "/projects/krv" },
 };
 
@@ -29,8 +29,12 @@ const features = [
     body: "Three memorization levels, hide-the-text review, and clear in-progress and mastered states for every verse you keep, with filters and sorting for your list.",
   },
   {
+    title: "A devotional rhythm",
+    body: "One verse for each slot — morning, day, evening and before bed — walks through Scripture, its meaning, a short reflection and a prayer. Pick a verse by theme, feeling or life situation, follow the seasonal meditations (New Year, Lunar New Year, Easter, Hangeul Day, Chuseok, Christmas and more), save what speaks to you and set gentle reminders.",
+  },
+  {
     title: "Plans, widgets and speech",
-    body: "Nineteen reading plans named in Korean — from the three-year sequential plan to M'Cheyne, the New Testament in 100 days, Psalms, Proverbs, Acts and short topical journeys. Reading statistics and streaks sit beside them, plus home-screen widgets, share-as-text or image, and optional on-device text-to-speech that can continue across chapters and books.",
+    body: "Thirty-two reading plans named in Korean — from the three-year sequential plan to M'Cheyne, daily devotional journeys, the New Testament in 100 days, Psalms, Proverbs and Acts. Reading statistics and streaks sit beside them, plus home-screen widgets, share-as-text or image, and optional on-device text-to-speech that can continue across chapters and books.",
   },
   {
     title: "Free, with an optional Pro subscription",
@@ -63,9 +67,10 @@ export default function KrvPage() {
           <p className="mt-4 max-w-2xl text-muted">
             A complete, offline Korean Bible built around the Korean Revised
             Version (개역한글). The whole text is on the device — 66 books and
-            31,085 verses — with Korean-language search, meaningful highlights,
-            reading plans and on-device text-to-speech. Korean is the default
-            interface language; English is available in Settings.
+            31,085 verses — with Korean-language search, daily devotionals and
+            meditation reminders, meaningful highlights, reading plans and
+            on-device text-to-speech. Korean is the default interface language;
+            English is available in Settings.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
             <span className="rounded-lg bg-brand-soft px-3 py-1 text-brand">
@@ -141,13 +146,14 @@ export default function KrvPage() {
           <div>
             <dt className="font-semibold">Status</dt>
             <dd className="mt-1 text-muted">
-              Pre-launch — not on Google Play yet
+              Available now on Google Play
             </dd>
           </div>
           <div>
             <dt className="font-semibold">Release notes</dt>
             <dd className="mt-1 text-muted">
-              Daily devotional content is not part of this release yet
+              Includes daily devotionals (morning, day, evening, before bed),
+              seasonal meditations and 32 reading plans
             </dd>
           </div>
         </dl>

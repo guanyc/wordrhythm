@@ -1632,7 +1632,7 @@ const krv: StoreListing = {
       blocks: [
         {
           list: [
-            "Nineteen reading plans named in Korean, from the three-year sequential plan to M'Cheyne, the New Testament in 100 days, Psalms, Proverbs, Acts and short topical plans",
+            "Thirty-two reading plans named in Korean, from the three-year sequential plan to M'Cheyne, daily devotional journeys, the New Testament in 100 days, Psalms, Proverbs and Acts",
             "Reading statistics, streaks and progress",
             "Home-screen widgets with the daily verse or a favourite verse",
             "Optional on-device text-to-speech with selectable voice, rate and pitch, and auto-continue across chapters and books",
@@ -1678,7 +1678,7 @@ const krv: StoreListing = {
   closing: [
     "Read. Search. Mark. Memorize.",
     "개역한글 (Korean Revised Version, 1952/1961) — public domain; 66 books, 31,085 verses.",
-    "Not on Google Play yet — coming soon.",
+    "Available now on Google Play.",
   ],
 };
 

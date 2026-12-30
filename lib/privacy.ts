@@ -272,20 +272,20 @@ export const privacyPolicies: PrivacyPolicy[] = [
     projectUrl: "/projects/arabic",
   },
   {
-    // Written before the first upload, because Play Console asks for the URL
-    // first; no playUrl until the listing is live. Measured against the
-    // build: AdMob banner ads with UMP consent are live (not removed by Pro
-    // until the subscription is active), Pro is a Google Play subscription
-    // (support_month / support_year, plus gift-only support_pro), analytics
-    // and crash reporting are on by default with independent Settings
-    // switches (initial value follows the UMP choice in EEA/UK/CH), backup
-    // is a user-exported JSON file through SAF, and there is no cloud sync.
-    // Daily devotionals are not bundled yet, so the policy makes no claim
-    // about them.
+    // Live on Play since 2026-12-30 as "성경 개역한글 - 오프라인 묵상·통독", so
+    // the listing link is filled in. Measured against the build: AdMob banner
+    // ads with UMP consent are live (not removed by Pro until the subscription
+    // is active), Pro is a Google Play subscription (support_month /
+    // support_year, plus gift-only support_pro), analytics and crash reporting
+    // are on by default with independent Settings switches (initial value
+    // follows the UMP choice in EEA/UK/CH), backup is a user-exported JSON file
+    // through SAF, and there is no cloud sync. Daily devotionals are bundled.
     slug: "krv",
     appName: "성경",
-    storeName: "성경 - 개역한글",
+    storeName: "성경 개역한글 - 오프라인 묵상·통독",
     androidPackage: "com.gyc.ace.krv_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.krv_quick",
     developerName: DEVELOPER,
     legalEntity: DEVELOPER,
     contactEmail: EMAIL,

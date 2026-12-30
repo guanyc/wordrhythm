@@ -428,12 +428,11 @@ export const versions: BibleVersion[] = [
     screenshots: shots("arabic"),
   },
   {
-    // Pre-launch: the description and privacy policy go up first, because Play
-    // Console asks for the policy URL before the first upload. Quick lineage
-    // (개역한글 only, Korean interface with an English option), so it does not
-    // ship devotional slots yet — but the store copy presents it as a complete
-    // reader and must not call it "quick". Do not claim daily devotionals
-    // until they are actually bundled and live.
+    // Live on Play since 2026-12-30: the listing resolves to
+    // "성경 개역한글 - 오프라인 묵상·통독" for com.gyc.ace.krv_quick. The app is
+    // 개역한글 only with a Korean interface (English available in Settings),
+    // ships the four daily devotional slots (morning / day / evening / sleep),
+    // seasonal meditations and 32 reading plans, and must not be called "quick".
     //
     // Banner advertising (AdMob) is live in the build and Pro is an optional
     // Google Play subscription, so both are covered by the privacy policy.
@@ -441,17 +440,17 @@ export const versions: BibleVersion[] = [
     code: "KRV",
     name: "개역한글 성경",
     listing: "Word Rhythm: 개역한글 성경",
-    storeTitle: "성경 - 개역한글",
+    storeTitle: "성경 개역한글 - 오프라인 묵상·통독",
     language: "한국어",
     lang: "ko",
     summary:
-      "The complete Korean Revised Version (개역한글) offline — 66 books and 31,085 verses, with Korean-language search, highlights, tags, memorization, reading plans, widgets and on-device text-to-speech.",
-    status: "planned",
+      "The complete Korean Revised Version (개역한글) offline — 66 books and 31,085 verses, with Korean-language search, four daily devotional slots, highlights, tags, memorization, reading plans, widgets and on-device text-to-speech.",
+    status: "live",
     audio: "tts",
-    dailySlots: false,
-    dailySlotsNote:
-      "A complete offline Bible reader — reading, search, highlights, notes, tags, memorization, reading plans and on-device text-to-speech. Daily devotional content is not part of this release yet.",
+    sleepSlotLabel: "잠들기 전",
     package: "com.gyc.ace.krv_quick",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.gyc.ace.krv_quick",
     icon: "/apps/krv/icon.png",
   },
 ];
